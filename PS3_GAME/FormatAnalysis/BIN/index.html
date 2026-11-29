@@ -15,7 +15,7 @@
             <p><strong>Source scope:</strong> inspected PS3 EU retail <code>BLES00142</code>, US retail <code>BLUS30065</code> and EU demo <code>NPEB90029</code>. The supplied EU/US wrappers are byte-identical; demo is a separate executable. These are local-copy observations, not a claim about every published revision or whole-disc equality. Paths below use the <a href="../../../reference/sources.html#paths">original source namespaces</a>.</p>
         </aside>
         <section class="format-summary" aria-label="Format summary">
-            <p class="eyebrow">Game format research · updated 2026-11-03</p>
+            <p class="eyebrow">Game format research · updated 2026-11-29</p>
             <p>The executable has an outer SCE/SELF container and an inspected ELF64 big-endian PowerPC payload. This reference records byte layouts and reviewed static code paths. Whole-program reverse engineering remains incomplete.</p>
             <dl>
                 <dt>Container signature</dt>
@@ -43,6 +43,7 @@
                 <li><a href="#graphics-pipeline">Frame-stage evidence</a></li>
                 <li><a href="#actor-registry">Named registrations and format callbacks</a></li>
                 <li><a href="#cross-platform-comparison">Comparison limits</a></li>
+                <li><a href="#lua-runtime">Embedded Lua runtime</a></li>
                 <li><a href="#related-formats">Related formats</a></li>
                 <li><a href="#operation-support">Tools</a></li>
                 <li><a href="#evidence-limits">Evidence and remaining work</a></li>
@@ -2452,8 +2453,154 @@
             <p>The supplied retail EU/US wrappers are identical. Demo differs in code/data addresses, descriptor TOCs, import membership and section extents. Matching startup-array counts and byte-equal nested images do not imply identical whole-program behavior. A single global retail-to-demo address delta is invalid.</p>
             <p><a href="xex.html">Xbox 360 default.xex</a> is a separate container and address space. Shared registration tuples and string-signature matches are research anchors. The existing 598 cross-platform correlations include heuristic candidates; they are not 598 semantic function reviews or proof of whole-engine equivalence.</p>
         </section>
+        <section id="lua-runtime">
+            <h2>Embedded Lua 5.0.2 and tolua++ runtime</h2>
+            <p>[PROVEN] Retail <code>EBOOT.elf</code> SHA-256 <code>092a8dbf6530e897ab0395ed45b3941e0723b8d50d361b0e958a5a6991d90fbc</code>. Pass 86 exported 942 unique OPD-verified functions and 76,317 PowerPC instructions, with zero instruction-byte or OPD/TOC mismatches. The <a href="../LUA/index.html#host-api">script-facing host API</a> is documented separately.</p>
+            <p><code>lua_version</code> at <code>0x005ed0a4</code> returns Lua 5.0.2; <code>lua_Number</code> is IEEE 754 32-bit float and <code>LUAL_BUFFERSIZE</code> is 65,536 bytes. Code regions: <code>0x005ec71c..0x0060e05f</code> (315 functions, Lua core and libraries), <code>0x0060e060..0x006119b0</code> (63 tolua++ functions), <code>0x00611a58..0x0061965b</code> (44 lexer/code functions), <code>0x0061965c..0x0061a440</code> (17 tolua++ event functions).</p>
+            <p>Allocator setter <code>0x005f7194</code> configures pointers <code>0x1037f624</code>/<code>0x1037f628</code>; EA free <code>0x0048daec</code> and realloc <code>0x0048da88</code> use <code>*0x102ea530</code>. <code>lua_atpanic</code> <code>0x005ec8b8</code> sets the handler; unprotected <code>luaD_throw</code> <code>0x005f11f8</code> invokes it and enters termination at <code>0x0061a7e0</code>.</p>
+            <p>Linked library openers: base/coroutine <code>0x0060842c</code>, math <code>0x00609474</code>, string <code>0x00609b48</code>, table <code>0x0060db70</code>. The io and debug libraries are unlinked.</p>
+            <div class="table-scroll" role="region" aria-label="Selected Lua entry points" tabindex="0">
+                <table>
+                    <caption>Selected Lua entry points</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">C API / auxlib</th>
+                            <th scope="col">VA</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>lua_atpanic</code></td>
+                            <td><code>0x005ec8b8</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>lua_pushnumber</code></td>
+                            <td><code>0x005ec9f8</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>lua_version</code></td>
+                            <td><code>0x005ed0a4</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>lua_pcall</code></td>
+                            <td><code>0x005ee350</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>lua_tonumber</code></td>
+                            <td><code>0x005eee24</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>lua_open</code></td>
+                            <td><code>0x005fd75c</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>lua_close</code></td>
+                            <td><code>0x005fd85c</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>luaL_loadbuffer</code></td>
+                            <td><code>0x00605350</code></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="table-scroll" role="region" aria-label="Selected tolua++ entry points" tabindex="0">
+                <table>
+                    <caption>Selected tolua++ entry points</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">tolua++ entry point</th>
+                            <th scope="col">VA</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>tolua_releaseownership</code></td>
+                            <td><code>0x0060faac</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>tolua_cast</code></td>
+                            <td><code>0x0060fbd8</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>tolua_function</code></td>
+                            <td><code>0x0060fdf0</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>tolua_takeownership</code></td>
+                            <td><code>0x0060ff04</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>tolua_module</code></td>
+                            <td><code>0x00610048</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>tolua_cclass</code></td>
+                            <td><code>0x006101c8</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>tolua_constant</code></td>
+                            <td><code>0x006103a8</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>tolua_variable</code></td>
+                            <td><code>0x00610404</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>tolua_usertype</code></td>
+                            <td><code>0x006107cc</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>tolua_open</code></td>
+                            <td><code>0x00610930</code></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>The tolua++ core uses ubox and peer tables, supertype mappings and GC ownership; registered metamethods include arithmetic, comparison, index, newindex and collection. <code>tolua_open</code> is <code>0x00610930</code>.</p>
+            <p><code>LuaScriptManager</code> singleton <code>0x10252a2c</code>, constructor <code>0x0048e2d0</code>; <code>CreateState</code> <code>0x0048dc44</code>, <code>CloseState</code> <code>0x0048dcdc</code>, <code>RunGC</code> <code>0x0048d964</code>. Extension hooks include LuaBaseLib, LuaMathLib, LuaStringLib, LuaTableLib, Tolua, SendMessage, LuaVariableLib, UInt32, Int32 and MessageReceiver. The embedded Lua chunk at <code>0x1018fc68</code> is 1,233 bytes.</p>
+            <details>
+                <summary>Embedded Lua chunk transcription at 0x1018fc68 (1,233 bytes)</summary>
+                <pre><code>MessageReceiverRegistry = { n = 1 }
+MessageReceiverMeta =
+{
+__index =
+function( self, key )
+local v = rawget( self, key )
+if v == nil then
+return getmetatable(self)[key]
+else
+return v
+end
+end,
+AddMessage = function( self, strMessageName, strDataTypeName ) self.m_pReceiver:AddMessage( strMessageName, strDataTypeName ) end,
+RemoveMessage = function( self, strMessageName ) self.m_pReceiver:RemoveMessage( strMessageName ) end,
+RemoveAllMessages = function( self ) self.m_pReceiver:RemoveAllMessages() end,
+Delete = function( self ) self:RemoveAllMessages() self.m_pReceiver = nil MessageReceiverRegistry[self.m_handle] = nil return nil end
+}
+function MessageReceiverReceive( handle, strMessageName, strDataTypeName, pData )
+local obj = MessageReceiverRegistry[handle]
+assert( obj )
+obj:m_receiveFunction( strMessageName, strDataTypeName, pData )
+end
+function NewMessageReceiver( receiveFunction )
+local newObj = {}
+local newHandle = MessageReceiverRegistry.n + 1
+MessageReceiverRegistry.n = newHandle
+MessageReceiverRegistry[newHandle] = newObj
+newObj.m_handle = newHandle
+newObj.m_pReceiver = MessageReceiverNew( newHandle )
+newObj.m_receiveFunction = receiveFunction
+setmetatable( newObj, MessageReceiverMeta )
+return newObj
+end  </code></pre>
+            </details>
+            <p>Retail loaders: embedded chunk <code>0x0048b294</code>, scores <code>0x00269a14</code>, gameflow scripts <code>0x00259bd0</code>, generic LuaScript runner <code>0x004f4c00</code>. Binding registrars: ScoreKeeper <code>0x0026f9bc</code>, CostumeRegistry <code>0x00281c10</code>, GameFlow <code>0x0038f6e4</code>.</p>
+            <p>Exhaustive static caller scan found 145 non-Lua functions calling <code>0x005ec71c..0x0061a66b</code>, all attributed to LuaVM/ScriptManager, LuaScript and helpers, ScoreKeeper, CostumeRegistry or GameFlow; no hidden Lua subsystems were found by that scan. The EU archive audit found no embedded Lua payloads in 550 STR archives.</p>
+        </section>
         <section id="related-formats">
             <h2>Related files and formats</h2>
+            <p><a href="../LUA/index.html">Lua scripts and host API</a>.</p>
             <ul>
                 <li><a href="../../PARAM.SFO.html">PARAM.SFO</a>: adjacent source metadata used to identify release trees.</li>
                 <li><a href="xex.html">Xbox 360 executable</a>: separate cross-platform research.</li>
@@ -2471,6 +2618,7 @@
             <p>The existing retail database lists 41,300 functions, of which 41,233 start in file-executable sections, 66 are synthetic syscall entries and one is non-executable. Its static flow index contains 2,572,961 listing instructions whose bytes were compared to the ELF. These are database/inventory counts, not recovered-source counts or semantic completion. Undefined bytes, missed/split functions, indirect calls, callback bodies and separate SPU code remain in scope.</p>
             <p>This audit corrects the former page's reversed entry addresses, approximate segment map, incorrect secondary TOC, import counts, SPU addresses/sizes and unsupported workload descriptions. The reverse initializer count is 382, not 26. Prior generated pseudocode can retain stale TOC/type/function-boundary artifacts even after entry-context correction; assembly and raw source mappings take precedence.</p>
             <p>Remaining work includes full SELF control/cryptographic structure, function-by-function review of both unique payloads, unresolved executable regions, SPU load/job and DMA contracts, dynamic dispatch, asset-loader contracts, and runtime validation where needed. Neither a metadata inspector nor the separate C# boot simulation executes or reconstructs the original executable's full behavior.</p>
+            <p>Pass 86 verifies the Lua/tolua++ bodies and descriptor mappings described above; it is static evidence for this retail ELF, not a runtime execution trace.</p>
         </section>
     </body>
 </html>

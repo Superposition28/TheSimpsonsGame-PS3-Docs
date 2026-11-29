@@ -35,6 +35,7 @@
         <p>The subtitle is burned in for the decoded clip duration. That demonstrates the recovered audio/text association; it does not recover original subtitle dwell times or CTB triggering. Four-language example videos and an English Homer example were generated from the original source. Generated game content remains local and ignored by Git. See <code>reversing/audio_subtitles.md</code> in the module for full commands.</p>
         <h2 id="evidence">Implementation evidence</h2>
         <p>Source-inspected parsers are evidence of what a tool reads. Converter fallbacks, discarded fields, generated outputs and editor resource classes must remain attributed to that tool. They are not recovered original-game behavior.</p>
+        <p>The standalone <code>reversing/boot</code> (<code>tsgboot</code>) C# tool also embeds a Lua 5.0.2 C core (<code>reversing/boot/Native/lua502.dll</code>) and host bindings to execute the three root <code>.lua</code> scripts directly (<code>--dump-gameflow</code>, <code>--dump-scores</code>, <code>--run-lua &lt;script&gt;</code>). Like the metadata inspectors, <code>tsgboot</code> simulation is separate from <code>operations.toml</code> and original PS3 runtime execution.</p>
         <p>Module repository: <a href="https://github.com/Superposition28/TheSimpsonsGame-PS3">TheSimpsonsGame-PS3</a>. The core reference can be read and checked without that checkout.</p>
     </body>
 </html>

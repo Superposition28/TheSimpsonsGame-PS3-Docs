@@ -29,6 +29,7 @@
         <nav class="page-toc" aria-label="On this page">
             <strong>On this page</strong>
             <ul>
+                <li><a href="#verified-corpus">Verified source corpus</a></li>
                 <li><a href="#related-formats-2">Related formats</a></li>
                 <li><a href="#operation-support-2">Tools and integrations</a></li>
                 <li><a href="#evidence-and-limitations">Evidence and limitations</a></li>
@@ -39,6 +40,43 @@
                 <li><a href="#uie">Separate UIE payloads</a></li>
             </ul>
         </nav>
+        <section id="verified-corpus">
+            <h2>Verified source corpus</h2>
+            <p>These observations are scoped to the inspected local source corpus; paths below identify that corpus and are not links. <code>Source/PS3/REA/source</code> is mixed: its <code>ntsc_en</code> extracted folders are US-derived, while its retail archives match EU.</p>
+            <p>[PROVEN] 452/452 SimG v1 records (35,713 entities, 100% compact bit0=1, 100% GUIDs in bounds) use valid group-relative packet pointer tables at +0x28.</p>
+            <p>[PROVEN] Across all 452 shipped EU SimGroups (35,713 entities), table[i] entries are strictly ordered and contiguous with stride 0x20 + 4*(nAttachedRes + nAttrPackets) (0 divergences).</p>
+            <p>[PROVEN] Full 149-class registry from application_named_registrations.tsv resolves 21,648/35,713 entities (60.62%), whereas AssetManager.cs&#x27;s truncated 99-class list resolves only 14,336/35,713 (40.14%), missing 7,312 real entities.</p>
+            <p>Static EBOOT relocator: <code>0x004567D0</code>. The 149 named registrations resolve 21,648 of 35,713 entities (60.62%); the remaining 14,065 BehaviorIDs, including <code>0x6DF50074</code>, remain unresolved.</p>
+            <div class="table-scroll" role="region" aria-label="Audited sample provenance" tabindex="0">
+                <table>
+                    <caption>Audited sample provenance</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Source path</th>
+                            <th scope="col">Bytes</th>
+                            <th scope="col">SHA-256</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>Source/PS3/EU/1/PS3_GAME/USRDIR/bargainbin/bargainbin/Challenge_Mode/Challenge_Mode_Design.str</code></td>
+                            <td><code>5251072</code></td>
+                            <td><code>0f52832b3d756667318af7fd97a1e29abf0c3b4ee457f4e84aefc19fcea67af9</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>Source/PS3/EU/1/PS3_GAME/USRDIR/bargainbin/bargainbin/Story_mode/Story_mode_design/IGC/igc_11_folderstream.str</code></td>
+                            <td><code>6144</code></td>
+                            <td><code>c9c181543dc5f46cfd2bb130cd6de807cf203924694f17f5e54005dfe995a814</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>Source/PS3/EU/1/PS3_GAME/USRDIR/bargainbin/bargainbin/Story_mode/Story_mode_design.str</code></td>
+                            <td><code>3674112</code></td>
+                            <td><code>175c96ead8e469b8a625666f227fc0ccac00fa2921ddf4166b9f0b732045f7db</code></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
         <section id="related-formats">
             <h2 id="related-formats-2">Related formats</h2>
             <div class="table-scroll" role="region" aria-label="Related formats" tabindex="0">

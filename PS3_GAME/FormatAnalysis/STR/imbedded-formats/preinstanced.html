@@ -29,6 +29,7 @@
         <nav class="page-toc" aria-label="On this page">
             <strong>On this page</strong>
             <ul>
+                <li><a href="#verified-corpus">Verified source corpus</a></li>
                 <li><a href="#related-formats-2">Related formats</a></li>
                 <li><a href="#operation-support-2">Tools and integrations</a></li>
                 <li><a href="#evidence-and-limitations">Evidence and limitations</a></li>
@@ -47,6 +48,44 @@
                 <li><a href="#research-log-notes">Research Log Notes</a></li>
             </ul>
         </nav>
+        <section id="verified-corpus">
+            <h2>Verified source corpus</h2>
+            <p>These observations are scoped to the inspected local source corpus; paths below identify that corpus and are not links. <code>Source/PS3/REA/source</code> is mixed: its <code>ntsc_en</code> extracted folders are US-derived, while its retail archives match EU.</p>
+            <p>[PROVEN] 5,497/5,533 .preinstanced files contain 20,490 nested 0xEA33 chunks (and 36 are valid empty-GeometryList RW clumps).</p>
+            <p>[PROVEN] 20,490/20,490 (100%) EARS_MESH Buffer1 headers have magic 0xBFBFBFBF and BE version 0x01000000, directly confirming Pass 59 (0x00553D9C lis r9, 0x100) over Note 037&#x27;s 0x00010000.</p>
+            <p>[PROVEN] 678,970/678,970 (100%) pointer relocation entries use selector 0 (626,990, Buffer1) or selector 1 (51,980, Buffer2) and all point within buffer bounds.</p>
+            <p>[PROVEN] 25,990/25,990 (100%) submeshes have valid Buffer2 vertex/index spans, strides &gt;= 24B (24..56B), and 0xFFFF primitive-restart triangle-strip indices.</p>
+            <p>1,658 files contain multiple chunks, up to 101 per file. In 6,653 of 25,990 submeshes <code>rawMatId != submesh_index</code>. The mapping of attributes for each vertex stride against static code at <code>0x0043E8A0</code> remains open.</p>
+            <div class="table-scroll" role="region" aria-label="Audited sample provenance" tabindex="0">
+                <table>
+                    <caption>Audited sample provenance</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Source path</th>
+                            <th scope="col">Bytes</th>
+                            <th scope="col">SHA-256</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>Source/PS3/REA/source/A2_Characters/GlobalFolder/chars/bart_bc0_grp0_ss1_h0_str/build/PS3/ntsc_en/assets/weapons/controller/bound/export/controller.dff.PS3.preinstanced</code></td>
+                            <td><code>55983</code></td>
+                            <td><code>ceecd94fd57063877ddc0c48373c7fabe51a0991addb4673254b7ee2869b0449</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>Source/PS3/REA/source/A2_Characters/GlobalFolder/chars/bart_bc0_grp0_ss1_h0_str/build/PS3/ntsc_en/assets/weapons/slingshot/bound/export/slingshot.dff.PS3.preinstanced</code></td>
+                            <td><code>34619</code></td>
+                            <td><code>b3606e1a99515c395ac24f05ae1c0d40e8ae465f483e205d1105d56259d8b5f3</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>Source/PS3/REA/source/A2_Characters/GlobalFolder/chars/bart_bc0_grp0_ss1_h0_str/build/PS3/ntsc_en/assets/weapons/slingshot_ammo/bound/export/slingshot_ammo.dff.PS3.preinstanced</code></td>
+                            <td><code>4630</code></td>
+                            <td><code>d9838dd126188a083825516a47a3538ce0c41b28a2f37624ea86a0d8e33b2e4e</code></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
         <section id="related-formats">
             <h2 id="related-formats-2">Related formats</h2>
             <div class="table-scroll" role="region" aria-label="Scrollable data table" tabindex="0">
@@ -102,8 +141,8 @@
         </section>
         <section id="evidence-limits">
             <h2 id="evidence-and-limitations">Evidence and limitations</h2>
-            <p>The Blender importer (operation 7) converts geometry and can export GLB or FBX. With the 2026-10-31 reverse-engineering discoveries from <code>EBOOT.elf</code>, the buffer partitioning invariant (<code>MeshChunkSize == 12 + HeaderDataSize + GpuDataSize</code>), runtime pointer relocation table (<code>mDataTable</code>), 1-to-1 material index mapping, and standard RenderWare skinning/HAnim nodes are completely verified. Texture/material assignments map directly to RenderWare material list entries rather than relying on empirical heuristic string pairings.</p>
-            <p>All offsets in the specification tables are zero-based; range ends are exclusive unless stated otherwise. Binary fields are verified against both static executable code and 100% of tested asset samples across <code>GameFiles/</code>.</p>
+            <p>The Blender importer (operation 7) converts geometry and can export GLB or FBX. With the 2026-10-31 reverse-engineering discoveries from <code>EBOOT.elf</code>, the buffer partitioning invariant (<code>MeshChunkSize == 12 + HeaderDataSize + GpuDataSize</code>), runtime pointer relocation table (<code>mDataTable</code>), and standard RenderWare skinning/HAnim nodes are verified. Earlier notes assumed a strict 1-to-1 submesh-index-to-material mapping, which is superseded by the full-corpus check above showing <code>rawMatId != submesh_index</code> in 6,653 of 25,990 submeshes. Texture/material assignments map through RenderWare material list entries using the declared submesh material ID rather than relying on empirical heuristic string pairings.</p>
+            <p>All offsets in the specification tables are zero-based; range ends are exclusive unless stated otherwise. Binary fields are verified against static executable code and the audited corpus described in <a href="#verified-corpus">Verified source corpus</a>.</p>
         </section>
         <section id="collision-hanim-join">
             <h2>Bunny collision bindings and HAnim nodes</h2>
@@ -289,11 +328,11 @@ rwID_CLUMP (0x00000010) [LE size] [2D 00 02 1C]
             <li><strong>Diffuse Texture Name:</strong> <code>rwID_STRING</code> holding the primary color map filename (e.g. <code>slingshot_ammo</code>, <code>bart_body</code>).</li>
             <li><strong>Alpha/Mask Texture Name:</strong> <code>rwID_STRING</code> holding the alpha/mask map filename (almost always an empty string <code>""</code> with null or <code>0xBF</code> padding).</li>
         </ol>
-        <p>Because materials are ordered sequentially in <code>rwID_MATLIST</code>, the $N$-th material (0-indexed) corresponds to string chunk index $2N$ (with its mask at $2N+1$). Each submesh header in Buffer 1 declares a 0-based <code>MaterialId</code> field, which maps <strong>1-to-1</strong> to the material index in <code>rwID_MATLIST</code>:</p>
+        <p>Because materials are ordered sequentially in <code>rwID_MATLIST</code>, the <var>N</var>-th material (0-indexed) corresponds to string chunk index <code>2 * <var>N</var></code> (with its mask at <code>2 * <var>N</var> + 1</code>). Historical notes assumed submesh index <var>i</var> matched material <var>i</var> 1-to-1; the full-corpus audit instead shows <code>rawMatId != submesh_index</code> in 6,653 of 25,990 submeshes, so each submesh selects its material via its declared <code>MaterialId</code> (<code>rawMatId</code> at submesh header <code>+0x08</code>) into <code>rwID_MATLIST</code>:</p>
         <pre><code>
-Submesh[i].MaterialId == 0  -->  Material[0]  -->  Diffuse String [0]
-Submesh[i].MaterialId == 1  -->  Material[1]  -->  Diffuse String [2]
-Submesh[i].MaterialId == 2  -->  Material[2]  -->  Diffuse String [4]
+Submesh[i].MaterialId == 0  --&gt;  Material[0]  --&gt;  Diffuse String [0]
+Submesh[i].MaterialId == 1  --&gt;  Material[1]  --&gt;  Diffuse String [2]
+Submesh[i].MaterialId == 2  --&gt;  Material[2]  --&gt;  Diffuse String [4]
         </code></pre>
         <p>This formally verifies the <code>base_string_index = material_id * 2</code> relationship observed empirically in the Blender addon.</p>
         <h2 id="mesh-chunk-header-structure">Mesh Chunk Header Structure (EARS_MESH)</h2>
@@ -387,7 +426,7 @@ Submesh[i].MaterialId == 2  -->  Material[2]  -->  Diffuse String [4]
                 </tbody>
             </table>
         </div>
-        <p><strong>Corpus Invariant Formula:</strong> Every valid preinstanced mesh satisfies: $$\text{MeshChunkSize} = 12 + \text{HeaderDataSize} + \text{GpuDataSize}$$ Because Buffer 2 begins at <code>0x18 + HeaderDataSize</code>, adding <code>HeaderDataSize</code> to any Buffer 2-relative offset resolves the absolute file offset of the GPU vertex and face streams.</p>
+        <p><strong>Corpus Invariant Formula:</strong> Every valid preinstanced mesh satisfies: <code>MeshChunkSize = 12 + HeaderDataSize + GpuDataSize</code>. Because Buffer 2 begins at <code>0x18 + HeaderDataSize</code>, adding <code>HeaderDataSize</code> to any Buffer 2-relative offset resolves the absolute file offset of the GPU vertex and face streams.</p>
         <h2 id="relocation-table-mdata">Relocation Table (mDataTable Decoded)</h2>
         <p>Located in Buffer 1 starting at offset <code>0x1C</code> (file <code>0x34</code>). Declared by <code>RelocCount</code> at <code>Buffer 1 + 0x14</code> (file <code>0x2C</code>, previously called <code>TableCount</code>). Each entry is an 8-byte pointer fixup record processed at <code>0x005549A4</code> in <code>EBOOT.elf</code>:</p>
         <div class="table-scroll" role="region" aria-label="Scrollable data table" tabindex="0">
@@ -434,7 +473,7 @@ for (uint32_t i = 0; i &lt; RelocCount; i++) {
     }
 }
         </code></pre>
-        <p>For example, in <code>controller_58afb3.dff.PS3.preinstanced</code>, entry <code>target_offset = 0x01FC</code> fixes up <code>VertexStartRel</code> and <code>target_offset = 0x021C</code> fixes up <code>FaceStartRel</code> with <code>buffer_target = 1</code>.</p>
+        <p>For example, in <code>ps3-eu-flattened</code> sample <code>controller_58afb3.dff.PS3.preinstanced</code>, entry <code>target_offset = 0x01FC</code> fixes up <code>VertexStartRel</code> and <code>target_offset = 0x021C</code> fixes up <code>FaceStartRel</code> with <code>buffer_target = 1</code>.</p>
         <h2 id="submesh-and-vertex-info">Sub-Meshes &amp; Vertex Info Structures</h2>
         <p>The submesh table begins immediately after the relocation table at <code>Buffer 1 + 0x1C + RelocCount * 8</code>. The number of submeshes is declared by <code>SubmeshCount</code> at <code>Buffer 1 + 0x18</code>.</p>
         <h3>Sub-Mesh Table Entry (12 bytes)</h3>
@@ -496,18 +535,18 @@ for (uint32_t i = 0; i &lt; RelocCount; i++) {
                     <tr>
                         <td>0x04</td>
                         <td>4</td>
-                        <td>UInt32</td>
+                        <td>UInt32 / Float32</td>
                         <td>BE</td>
-                        <td>ShaderGroupId</td>
-                        <td>Material shader group identifier / semantic hash (e.g. <code>0x0628A186</code> for <code>simpsons_palette</code>, <code>0xB5F1839E</code> for <code>dual_simpsons_palette</code>, <code>0xB5F8FBF2</code> for <code>buildings_dualtone</code>, <code>0x98FB7BC2</code> for <code>spr_dufftank02</code>).</td>
+                        <td><code>ShaderGroupId</code> / <code>BoundsRadius</code> (uncertain)</td>
+                        <td>Previously labeled a material shader group identifier / semantic hash (e.g. <code>0x0628A186</code> for <code>simpsons_palette</code>, <code>0xB5F1839E</code> for <code>dual_simpsons_palette</code>, <code>0xB5F8FBF2</code> for <code>buildings_dualtone</code>, <code>0x98FB7BC2</code> for <code>spr_dufftank02</code>); some parsers instead read <code>+0x04</code> as a Float32 BE bounding radius. Exact runtime field interpretation remains to be confirmed against EBOOT consumers.</td>
                     </tr>
                     <tr>
                         <td>0x08</td>
                         <td>4</td>
                         <td>UInt32</td>
                         <td>BE</td>
-                        <td>MaterialFlags</td>
-                        <td>Auxiliary submesh material flags. Submesh index $i$ inside <code>EA_EARS_MESH</code> directly indexes the $i$-th material in <code>rwID_MATLIST</code>.</td>
+                        <td><code>MaterialId</code> (<code>rawMatId</code>)</td>
+                        <td>Material index into <code>rwID_MATLIST</code> (previously mislabeled <code>MaterialFlags</code> under the superseded assumption that submesh index <var>i</var> always matched material <var>i</var>; full-corpus checks found <code>rawMatId != submesh_index</code> in 6,653 of 25,990 submeshes).</td>
                     </tr>
                     <tr>
                         <td>0x0C</td>
@@ -736,8 +775,8 @@ function parse_preinstanced_stream(data):
         for v in range(vert_total_size // vert_stride):
             vo = vert_ptr + v * vert_stride
             pos = read_f32x3_be(data, vo + 0x00)
-            uv0 = read_f32x2_be(data, vo + 0x14) if vert_stride >= 28 else (0, 0)
-            uv1 = read_f32x2_be(data, vo + 0x1C) if vert_stride >= 36 else (0, 0)
+            uv0 = read_f32x2_be(data, vo + 0x14) if vert_stride &gt;= 28 else (0, 0)
+            uv1 = read_f32x2_be(data, vo + 0x1C) if vert_stride &gt;= 36 else (0, 0)
             vertices.append({ pos: pos, uv0: (uv0[0], 1.0 - uv0[1]), uv1: (uv1[0], 1.0 - uv1[1]) })
 
         indices = read_u16_array_be(data, face_ptr, face_byte_len // 2)

@@ -23,12 +23,14 @@
                 <dt>Byte order / text</dt>
                 <dd>Text; original byte encoding should be preserved when comparing hashes.</dd>
                 <dt>Documentation scope</dt>
-                <dd>Existing research and implementation evidence were reviewed on 2026-10-18. See the evidence section for sample scope; tool support does not establish format completeness.</dd>
+                <dd>Existing research, source-script provenance and static <code>EBOOT.elf</code> Pass 86 host-API observations were reviewed on 2026-11-29. See the evidence section for sample scope; tool support does not establish format completeness.</dd>
             </dl>
         </section>
         <nav class="page-toc" aria-label="On this page">
             <strong>On this page</strong>
             <ul>
+                <li><a href="#host-api">Host-exposed Lua API</a></li>
+                <li><a href="#verified-corpus">Verified source corpus</a></li>
                 <li><a href="#related-formats-2">Related formats</a></li>
                 <li><a href="#operation-support-2">Tools and integrations</a></li>
                 <li><a href="#evidence-and-limitations">Evidence and limitations</a></li>
@@ -37,8 +39,987 @@
                 <li><a href="#simpsons-scores-lua">simpsons_scores.lua</a></li>
             </ul>
         </nav>
+        <section id="host-api">
+            <h2>Host-Exposed Lua API (EBOOT.elf bindings called by scripts)</h2>
+            <p>For the hidden Lua 5.0.2 and tolua++ VM, C API, allocator and ownership internals see <a href="../BIN/index.html#lua-runtime">EBOOT Lua runtime</a>.</p>
+            <p>[PROVEN] Static EBOOT registration and wrapper control flow establish the names, types, defaults and addresses below. [INFERRED] Parameter names are descriptive where binary strings are absent; they are not asserted as original source names.</p>
+            <p>Custom globals include overridden <code>print</code> (<code>0x0048fa78</code>), <code>SendMessage(msgName, dataType, data)</code> (<code>0x004f4974</code>), <code>FindVariable(name)</code> (<code>0x004904c0</code>) and Variable <code>Get</code>/<code>Set</code>/<code>__tostring</code>; <code>UInt32(x)</code> (<code>0x004f3d50</code>), <code>Int32(x)</code> (<code>0x004f40c4</code>), <code>MessageReceiverNew</code> (<code>0x0048c230</code>), <code>MessageReceiverReceive</code> (<code>0x0048b310</code>), <code>NewMessageReceiver</code>, and <code>MessageReceiverRegistry</code>. Scripts can call <code>tolua.takeownership</code>, <code>tolua.releaseownership</code>, <code>tolua.cast</code> and <code>tolua.type</code>. GameFlowPkgBase and subclasses have collectors; Score, ScoreEvent, ScoreKeeper and CostumeRegistry have NULL collectors.</p>
+            <p>Retail loaders: <code>simpsons_scores.lua</code> at <code>0x00269a14</code>; <code>simpsons_gameflow_helpers.lua</code> and <code>simpsons_gameflow.lua</code> at <code>0x00259bd0</code>.</p>
+            <div class="table-scroll" role="region" aria-label="All 84 host methods" tabindex="0">
+                <table>
+                    <caption>All 84 host methods</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Class</th>
+                            <th scope="col">Signature</th>
+                            <th scope="col">Wrapper VA</th>
+                            <th scope="col">Native target or observation</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>Score</code></td>
+                            <td><code>number Score:GetValue()</code></td>
+                            <td><code>0x0026d910</code></td>
+                            <td><code>reads float self+0x04</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>Score</code></td>
+                            <td><code>number Score:GetMinValue()</code></td>
+                            <td><code>0x0026d9f4</code></td>
+                            <td><code>reads float self+0x0c</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>Score</code></td>
+                            <td><code>number Score:GetMaxValue()</code></td>
+                            <td><code>0x0026dad8</code></td>
+                            <td><code>reads float self+0x08</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>Score</code></td>
+                            <td><code>void Score:SetValue(number value)</code></td>
+                            <td><code>0x0026dbbc</code></td>
+                            <td><code>0x00391a18</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>Score</code></td>
+                            <td><code>void Score:SetBounds(number minVal = -FLT_MAX, number maxVal = FLT_MAX)</code></td>
+                            <td><code>0x0026dcdc</code></td>
+                            <td><code>writes float self+0x0c=minVal, self+0x08=maxVal</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>Score</code></td>
+                            <td><code>void Score:SetStorage(string storageType)</code></td>
+                            <td><code>0x0026de44</code></td>
+                            <td><code>0x00391928</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>Score</code></td>
+                            <td><code>void Score:SetConstraint(string constraintType)</code></td>
+                            <td><code>0x0026df5c</code></td>
+                            <td><code>0x0038ff64</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>Score</code></td>
+                            <td><code>void Score:MarkAsStatistic()</code></td>
+                            <td><code>0x0026e074</code></td>
+                            <td><code>0x003902d0</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>Score</code></td>
+                            <td><code>void Score:AddMessageWatcher(string messageName, number threshold, number modeOrArg)</code></td>
+                            <td><code>0x0026e150</code></td>
+                            <td><code>0x003910a8</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>Score</code></td>
+                            <td><code>void Score:AddEventWatcher(string eventName, number threshold, number modeOrArg)</code></td>
+                            <td><code>0x0026e2f0</code></td>
+                            <td><code>0x003912bc</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>Score</code></td>
+                            <td><code>void Score:AddDifferenceWatcher(string targetScoreName, number multiplier = 1.0)</code></td>
+                            <td><code>0x0026e490</code></td>
+                            <td><code>0x003914e0</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>Score</code></td>
+                            <td><code>void Score:AddComparisonWatcher(number cmpOp, number targetValue, string destScoreName, string rhsScoreName = nil)</code></td>
+                            <td><code>0x0026e5ec</code></td>
+                            <td><code>0x003916f4</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>Score</code></td>
+                            <td><code>void Score:AddUnlockWatcher(number awardType, number unlockId, number contextOrThreshold = -1)</code></td>
+                            <td><code>0x0026e7dc</code></td>
+                            <td><code>0x00390b94</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>ScoreEvent</code></td>
+                            <td><code>void ScoreEvent:AddNumericOp(string opName, string targetScore, number value, string rhsScore = nil)</code></td>
+                            <td><code>0x0026e994</code></td>
+                            <td><code>0x00392108</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>ScoreEvent</code></td>
+                            <td><code>void ScoreEvent:AddMessageOp(string messageName)</code></td>
+                            <td><code>0x0026eb78</code></td>
+                            <td><code>0x00391f84</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>ScoreEvent</code></td>
+                            <td><code>void ScoreEvent:AddEventOp(string eventName)</code></td>
+                            <td><code>0x0026ec90</code></td>
+                            <td><code>0x00392544</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>ScoreEvent</code></td>
+                            <td><code>void ScoreEvent:AddTimeOp(string scoreName)</code></td>
+                            <td><code>0x0026eda8</code></td>
+                            <td><code>0x003923f0</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>ScoreKeeper</code></td>
+                            <td><code>ScoreKeeper ScoreKeeper:GetScoreKeeper()</code></td>
+                            <td><code>0x0026eec0</code></td>
+                            <td><code>pushes global ScoreKeeper singleton *0x00afeaf4</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>ScoreKeeper</code></td>
+                            <td><code>void ScoreKeeper:SetScoringVersion(number version)</code></td>
+                            <td><code>0x0026ef78</code></td>
+                            <td><code>stores (int)version into *0x00afeafc</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>ScoreKeeper</code></td>
+                            <td><code>void ScoreKeeper:BeginScoreInstallation()</code></td>
+                            <td><code>0x0026f058</code></td>
+                            <td><code>0x0026a008</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>ScoreKeeper</code></td>
+                            <td><code>void ScoreKeeper:FinalizeScoreInstallation()</code></td>
+                            <td><code>0x0026f134</code></td>
+                            <td><code>0x0026a5c8</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>ScoreKeeper</code></td>
+                            <td><code>number ScoreKeeper:GetScore(string scoreName, number context = 0)</code></td>
+                            <td><code>0x0027023c</code></td>
+                            <td><code>0x0026b684</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>ScoreKeeper</code></td>
+                            <td><code>void ScoreKeeper:SetScore(string scoreName, number value, number context = 0)</code></td>
+                            <td><code>0x002703c0</code></td>
+                            <td><code>0x0026b828</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>ScoreKeeper</code></td>
+                            <td><code>void ScoreKeeper:AddScore(string scoreName, number value, number context = 0)</code></td>
+                            <td><code>0x00270578</code></td>
+                            <td><code>0x0026b9e0</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>ScoreKeeper</code></td>
+                            <td><code>void ScoreKeeper:SubtractScore(string scoreName, number value, number context = 0)</code></td>
+                            <td><code>0x00270730</code></td>
+                            <td><code>0x0026bb9c</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>ScoreKeeper</code></td>
+                            <td><code>void ScoreKeeper:MultiplyScore(string scoreName, number value, number context = 0)</code></td>
+                            <td><code>0x002708e8</code></td>
+                            <td><code>0x0026bd58</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>ScoreKeeper</code></td>
+                            <td><code>void ScoreKeeper:IssueScoreEvent(string eventName, number context = 0)</code></td>
+                            <td><code>0x0026f210</code></td>
+                            <td><code>0x0026afcc</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>ScoreKeeper</code></td>
+                            <td><code>Score ScoreKeeper:FindScore(string scoreName, number context = 0)</code></td>
+                            <td><code>0x0026f384</code></td>
+                            <td><code>0x0026bf14</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>ScoreKeeper</code></td>
+                            <td><code>ScoreEvent ScoreKeeper:FindEvent(string eventName)</code></td>
+                            <td><code>0x0026f504</code></td>
+                            <td><code>0x0026b124</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>ScoreKeeper</code></td>
+                            <td><code>Score ScoreKeeper:CreateScore(string scoreName, number initialValue, number context = 0, number persistFlag = 1)</code></td>
+                            <td><code>0x0026f634</code></td>
+                            <td><code>0x0026b4e8</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>ScoreKeeper</code></td>
+                            <td><code>ScoreEvent ScoreKeeper:CreateScoreEvent(string eventName, number context = 0)</code></td>
+                            <td><code>0x0026f83c</code></td>
+                            <td><code>0x0026a49c</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>CostumeRegistry</code></td>
+                            <td><code>CostumeRegistry CostumeRegistry:GetCostumeRegistry()</code></td>
+                            <td><code>0x00281708</code></td>
+                            <td><code>pushes global CostumeRegistry *0x00aff120 (0x10252144)</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>CostumeRegistry</code></td>
+                            <td><code>void CostumeRegistry:RegisterCostume(string id, string character, string localizedKey, string assetPath, string unlockScore = nil)</code></td>
+                            <td><code>0x002817c0</code></td>
+                            <td><code>0x0028082c</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>CostumeRegistry</code></td>
+                            <td><code>void CostumeRegistry:RegisterDownloadedCostume(string id, string character, string localizedKey, string assetPath, string unlockScore = nil)</code></td>
+                            <td><code>0x002819e8</code></td>
+                            <td><code>0x0028079c</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>GameFlowPkgBase</code></td>
+                            <td><code>void GameFlowPkgBase:delete()</code></td>
+                            <td><code>0x0038c214</code></td>
+                            <td><code>vtable+0x04 dtor</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>GamePkg</code></td>
+                            <td><code>void GamePkg:delete()</code></td>
+                            <td><code>0x0038c304</code></td>
+                            <td><code>vtable+0x04 dtor</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>GamePkg</code></td>
+                            <td><code>void GamePkg:AddEpisode(EpisodePkg episode)</code></td>
+                            <td><code>0x0038c3f4</code></td>
+                            <td><code>0x00262e08</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>GamePkg</code></td>
+                            <td><code>EpisodePkg GamePkg:FindEpisode(string name)</code></td>
+                            <td><code>0x0038c510</code></td>
+                            <td><code>0x00264884</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>GamePkg</code></td>
+                            <td><code>GamePkg GamePkg:New(string name, string gameType)</code></td>
+                            <td><code>0x0038c640</code></td>
+                            <td><code>0x002646b4</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>EpisodePkg</code></td>
+                            <td><code>void EpisodePkg:delete()</code></td>
+                            <td><code>0x0038c778</code></td>
+                            <td><code>vtable+0x04 dtor</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>EpisodePkg</code></td>
+                            <td><code>void EpisodePkg:AddEntry(GameFlowPkgBase entry)</code></td>
+                            <td><code>0x0038c868</code></td>
+                            <td><code>0x00262754</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>EpisodePkg</code></td>
+                            <td><code>void EpisodePkg:SetCheatScoreEventName(string eventName)</code></td>
+                            <td><code>0x0038c984</code></td>
+                            <td><code>0x002623c0</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>EpisodePkg</code></td>
+                            <td><code>void EpisodePkg:DisableQuit()</code></td>
+                            <td><code>0x0038ca9c</code></td>
+                            <td><code>0x0026195c (sets flag 0x1)</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>EpisodePkg</code></td>
+                            <td><code>void EpisodePkg:SetDefault()</code></td>
+                            <td><code>0x0038cb78</code></td>
+                            <td><code>0x00261970 (sets flag 0x2)</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>EpisodePkg</code></td>
+                            <td><code>void EpisodePkg:SetRoot()</code></td>
+                            <td><code>0x0038cc54</code></td>
+                            <td><code>0x00261984 (sets flag 0x4)</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>EpisodePkg</code></td>
+                            <td><code>void EpisodePkg:SetSpawnDefaultPlayers()</code></td>
+                            <td><code>0x0038cd30</code></td>
+                            <td><code>0x00261998 (sets flag 0x10)</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>EpisodePkg</code></td>
+                            <td><code>void EpisodePkg:SetRestorePlayerPositions()</code></td>
+                            <td><code>0x0038ce0c</code></td>
+                            <td><code>0x002619ac (sets flag 0x8)</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>EpisodePkg</code></td>
+                            <td><code>void EpisodePkg:SetLastEpisode()</code></td>
+                            <td><code>0x0038cee8</code></td>
+                            <td><code>0x002619c0 (sets flag 0x20)</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>EpisodePkg</code></td>
+                            <td><code>void EpisodePkg:SetBusStopFail()</code></td>
+                            <td><code>0x0038cfc4</code></td>
+                            <td><code>0x002619d4 (sets flag 0x40)</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>EpisodePkg</code></td>
+                            <td><code>void EpisodePkg:SetHidden()</code></td>
+                            <td><code>0x0038d0a0</code></td>
+                            <td><code>0x002619e8 (sets flag 0x80)</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>EpisodePkg</code></td>
+                            <td><code>void EpisodePkg:SetDownloaded()</code></td>
+                            <td><code>0x0038d17c</code></td>
+                            <td><code>0x002619fc (sets flag 0x100)</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>EpisodePkg</code></td>
+                            <td><code>void EpisodePkg:SetAlwaysResetControlledPlayerArray()</code></td>
+                            <td><code>0x0038d258</code></td>
+                            <td><code>0x00261a10 (sets flag 0x200)</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>EpisodePkg</code></td>
+                            <td><code>void EpisodePkg:SetReplayDisabled()</code></td>
+                            <td><code>0x0038d334</code></td>
+                            <td><code>0x00261948 (sets flag 0x400)</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>EpisodePkg</code></td>
+                            <td><code>void EpisodePkg:SetRichPresenceID(number richPresenceId)</code></td>
+                            <td><code>0x0038d410</code></td>
+                            <td><code>0x00261920</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>EpisodePkg</code></td>
+                            <td><code>EpisodePkg EpisodePkg:New(string name, string localizedKey, string completeScore, string lockedScore)</code></td>
+                            <td><code>0x0038d534</code></td>
+                            <td><code>0x00264e34</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>MapPkg</code></td>
+                            <td><code>void MapPkg:delete()</code></td>
+                            <td><code>0x0038d6ec</code></td>
+                            <td><code>vtable+0x04 dtor</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>MapPkg</code></td>
+                            <td><code>void MapPkg:SetCheckpoint(string guidOrName)</code></td>
+                            <td><code>0x0038d7dc</code></td>
+                            <td><code>0x00261cb8</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>MapPkg</code></td>
+                            <td><code>void MapPkg:SetNextEpisode(string episodeName)</code></td>
+                            <td><code>0x0038d8f4</code></td>
+                            <td><code>0x0026271c</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>MapPkg</code></td>
+                            <td><code>void MapPkg:SetCompletionScoreEvent(string eventName)</code></td>
+                            <td><code>0x0038da0c</code></td>
+                            <td><code>0x002625dc</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>MapPkg</code></td>
+                            <td><code>void MapPkg:SetPlayerOverride(number slot, string playerName)</code></td>
+                            <td><code>0x0038db24</code></td>
+                            <td><code>0x002628cc</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>MapPkg</code></td>
+                            <td><code>void MapPkg:MarkAsExtension()</code></td>
+                            <td><code>0x0038dc80</code></td>
+                            <td><code>0x00261938</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>MapPkg</code></td>
+                            <td><code>MapPkg MapPkg:New(string mapName, string folder, string stream)</code></td>
+                            <td><code>0x0038dd5c</code></td>
+                            <td><code>0x00264760</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>MoviePkg</code></td>
+                            <td><code>void MoviePkg:delete()</code></td>
+                            <td><code>0x0038ded0</code></td>
+                            <td><code>vtable+0x04 dtor</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>MoviePkg</code></td>
+                            <td><code>void MoviePkg:SetLocalizedKey(string localizedKey)</code></td>
+                            <td><code>0x0038dfc0</code></td>
+                            <td><code>0x002625a4</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>MoviePkg</code></td>
+                            <td><code>void MoviePkg:SetMovieVolume(number volume)</code></td>
+                            <td><code>0x0038e0d8</code></td>
+                            <td><code>0x0026192c</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>MoviePkg</code></td>
+                            <td><code>MoviePkg MoviePkg:New(string movieName, string stream, string movieType)</code></td>
+                            <td><code>0x0038e1f8</code></td>
+                            <td><code>0x00265438</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>ModePkg</code></td>
+                            <td><code>void ModePkg:delete()</code></td>
+                            <td><code>0x0038e36c</code></td>
+                            <td><code>vtable+0x04 dtor</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>ModePkg</code></td>
+                            <td><code>void ModePkg:AddEntry(GameFlowPkgBase entry)</code></td>
+                            <td><code>0x0038e45c</code></td>
+                            <td><code>0x00262248</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>ModePkg</code></td>
+                            <td><code>void ModePkg:SetLocalizedName(string localizedName)</code></td>
+                            <td><code>0x0038e578</code></td>
+                            <td><code>0x002623f8</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>ModePkg</code></td>
+                            <td><code>void ModePkg:SetCompletionScoreEvent(string eventName)</code></td>
+                            <td><code>0x0038e690</code></td>
+                            <td><code>0x00262430</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>ModePkg</code></td>
+                            <td><code>void ModePkg:SetStartScoreEvent(string eventName)</code></td>
+                            <td><code>0x0038e7a8</code></td>
+                            <td><code>0x00262468</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>ModePkg</code></td>
+                            <td><code>void ModePkg:SetRestartScoreEvent(string eventName)</code></td>
+                            <td><code>0x0038e8c0</code></td>
+                            <td><code>0x002624a0</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>ModePkg</code></td>
+                            <td><code>void ModePkg:SetUpdateTimeScoreEvent(string eventName)</code></td>
+                            <td><code>0x0038e9d8</code></td>
+                            <td><code>0x002624d8</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>ModePkg</code></td>
+                            <td><code>void ModePkg:SetNumPlayersAllowed(string modeStr)</code></td>
+                            <td><code>0x0038eaf0</code></td>
+                            <td><code>0x00262510 (&#x27;GameMode_OnePlayer&#x27;-&gt;1, &#x27;GameMode_TwoPlayer&#x27;-&gt;2)</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>ModePkg</code></td>
+                            <td><code>ModePkg ModePkg:New(string modeType)</code></td>
+                            <td><code>0x0038ec08</code></td>
+                            <td><code>0x0026519c</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>MetricScreenPkg</code></td>
+                            <td><code>void MetricScreenPkg:AddMetric(string scoreName, string metricLabel)</code></td>
+                            <td><code>0x0038ed00</code></td>
+                            <td><code>0x0026291c</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>MetricScreenPkg</code></td>
+                            <td><code>void MetricScreenPkg:delete()</code></td>
+                            <td><code>0x0038ee5c</code></td>
+                            <td><code>vtable+0x04 dtor</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>MetricScreenPkg</code></td>
+                            <td><code>void MetricScreenPkg:SetRequiredScore(string scoreName)</code></td>
+                            <td><code>0x0038ef4c</code></td>
+                            <td><code>0x002626d8</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>MetricScreenPkg</code></td>
+                            <td><code>void MetricScreenPkg:SetRequiredScoreValue(number value)</code></td>
+                            <td><code>0x0038f064</code></td>
+                            <td><code>0x00262710</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>MetricScreenPkg</code></td>
+                            <td><code>MetricScreenPkg MetricScreenPkg:New(string name, string bindingName, string titleKey)</code></td>
+                            <td><code>0x0038f184</code></td>
+                            <td><code>0x00265824</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>GameFlowManager</code></td>
+                            <td><code>GameFlowManager GameFlowManager:GetGameFlowManager()</code></td>
+                            <td><code>0x0038f2f8</code></td>
+                            <td><code>pushes global GameFlowManager *0x00b02454</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>GameFlowManager</code></td>
+                            <td><code>void GameFlowManager:SetGameFlowVersion(number version)</code></td>
+                            <td><code>0x0038f3b0</code></td>
+                            <td><code>0x0025522c + *0x00b02460</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>GameFlowManager</code></td>
+                            <td><code>void GameFlowManager:SetGame(GamePkg game)</code></td>
+                            <td><code>0x0038f4d4</code></td>
+                            <td><code>0x00255234</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>GameFlowManager</code></td>
+                            <td><code>GamePkg GameFlowManager:GetGame()</code></td>
+                            <td><code>0x0038f5f0</code></td>
+                            <td><code>0x002552dc</code></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="table-scroll" role="region" aria-label="All 75 registered constants" tabindex="0">
+                <table>
+                    <caption>All 75 registered constants</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Registrar</th>
+                            <th scope="col">Constant</th>
+                            <th scope="col">Value</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>ScoreKeeper</code></td>
+                            <td><code>SCORE_CONTEXT_GLOBAL</code></td>
+                            <td><code>0</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>ScoreKeeper</code></td>
+                            <td><code>SCORE_CONTEXT_P1</code></td>
+                            <td><code>1</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>ScoreKeeper</code></td>
+                            <td><code>SCORE_CONTEXT_P2</code></td>
+                            <td><code>2</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>ScoreKeeper</code></td>
+                            <td><code>SCORE_CONTEXT_MAX</code></td>
+                            <td><code>3</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>ScoreKeeper</code></td>
+                            <td><code>FLT_MAX</code></td>
+                            <td><code>3.4028234663852886e+38</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>ScoreKeeper</code></td>
+                            <td><code>ACHIEVEMENT_AWARD</code></td>
+                            <td><code>0</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>ScoreKeeper</code></td>
+                            <td><code>CLICHE_AWARD</code></td>
+                            <td><code>1</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>ScoreKeeper</code></td>
+                            <td><code>LESS_THAN</code></td>
+                            <td><code>0</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>ScoreKeeper</code></td>
+                            <td><code>LESS_THAN_OR_EQUAL</code></td>
+                            <td><code>1</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>ScoreKeeper</code></td>
+                            <td><code>EQUAL</code></td>
+                            <td><code>2</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>ScoreKeeper</code></td>
+                            <td><code>NOT_EQUAL</code></td>
+                            <td><code>3</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>ScoreKeeper</code></td>
+                            <td><code>GREATER_THAN</code></td>
+                            <td><code>4</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>ScoreKeeper</code></td>
+                            <td><code>GREATER_THAN_OR_EQUAL</code></td>
+                            <td><code>5</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>ScoreKeeper</code></td>
+                            <td><code>ACHIEVEMENT_PRESS_START_TO_PLAY</code></td>
+                            <td><code>32</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>ScoreKeeper</code></td>
+                            <td><code>ACHIEVEMENT_CHOCOLATE_VICTORY</code></td>
+                            <td><code>33</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>ScoreKeeper</code></td>
+                            <td><code>ACHIEVEMENT_HEIST_HIJINX</code></td>
+                            <td><code>34</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>ScoreKeeper</code></td>
+                            <td><code>ACHIEVEMENT_BURGER_VICTORY</code></td>
+                            <td><code>35</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>ScoreKeeper</code></td>
+                            <td><code>ACHIEVEMENT_BURNS_BABY_BURNS</code></td>
+                            <td><code>36</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>ScoreKeeper</code></td>
+                            <td><code>ACHIEVEMENT_FIGHT_THE_POWER</code></td>
+                            <td><code>37</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>ScoreKeeper</code></td>
+                            <td><code>ACHIEVEMENT_POWER_UP</code></td>
+                            <td><code>38</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>ScoreKeeper</code></td>
+                            <td><code>ACHIEVEMENT_THE_ALIENATOR</code></td>
+                            <td><code>39</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>ScoreKeeper</code></td>
+                            <td><code>ACHIEVEMENT_A_PASSIVE_FISH</code></td>
+                            <td><code>40</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>ScoreKeeper</code></td>
+                            <td><code>ACHIEVEMENT_MMM_DONUT</code></td>
+                            <td><code>41</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>ScoreKeeper</code></td>
+                            <td><code>ACHIEVEMENT_SAVE_THE_SIMPSONS</code></td>
+                            <td><code>42</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>ScoreKeeper</code></td>
+                            <td><code>ACHIEVEMENT_VICTORY_AT_SEA</code></td>
+                            <td><code>43</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>ScoreKeeper</code></td>
+                            <td><code>ACHIEVEMENT_DRAGON_SLAYER</code></td>
+                            <td><code>44</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>ScoreKeeper</code></td>
+                            <td><code>ACHIEVEMENT_DOGGIE_DAZED</code></td>
+                            <td><code>45</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>ScoreKeeper</code></td>
+                            <td><code>ACHIEVEMENT_SPARKLING_DEFEAT</code></td>
+                            <td><code>46</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>ScoreKeeper</code></td>
+                            <td><code>ACHIEVEMENT_ON_THE_MATT</code></td>
+                            <td><code>47</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>ScoreKeeper</code></td>
+                            <td><code>ACHIEVEMENT_CLOUD_NINE</code></td>
+                            <td><code>48</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>ScoreKeeper</code></td>
+                            <td><code>ACHIEVEMENT_GOES_TO_11</code></td>
+                            <td><code>49</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>ScoreKeeper</code></td>
+                            <td><code>ACHIEVEMENT_DUFFTACULAR_FINISH</code></td>
+                            <td><code>50</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>ScoreKeeper</code></td>
+                            <td><code>ACHIEVEMENT_HAIRS_TO_YOU</code></td>
+                            <td><code>51</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>ScoreKeeper</code></td>
+                            <td><code>ACHIEVEMENT_DOLL_CRAZY</code></td>
+                            <td><code>52</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>ScoreKeeper</code></td>
+                            <td><code>ACHIEVEMENT_POSTER_PASTER</code></td>
+                            <td><code>54</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>ScoreKeeper</code></td>
+                            <td><code>ACHIEVEMENT_WORST_CLICHE_EVER</code></td>
+                            <td><code>55</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>ScoreKeeper</code></td>
+                            <td><code>ACHIEVEMENT_COMPLETE_PACKAGE</code></td>
+                            <td><code>56</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>ScoreKeeper</code></td>
+                            <td><code>ACHIEVEMENT_FAST_TIMES</code></td>
+                            <td><code>57</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>ScoreKeeper</code></td>
+                            <td><code>ACHIEVEMENT_HEAVENLY_SCORE</code></td>
+                            <td><code>58</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>ScoreKeeper</code></td>
+                            <td><code>ACHIEVEMENT_PWND</code></td>
+                            <td><code>59</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>ScoreKeeper</code></td>
+                            <td><code>ACHIEVEMENT_CHALLENGER</code></td>
+                            <td><code>60</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>ScoreKeeper</code></td>
+                            <td><code>ACHIEVEMENT_CHOCOLATE_HEAVEN</code></td>
+                            <td><code>61</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>ScoreKeeper</code></td>
+                            <td><code>ACHIEVEMENT_UP_AND_ATOM</code></td>
+                            <td><code>62</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>ScoreKeeper</code></td>
+                            <td><code>ACHIEVEMENT_TABLE_SMASHER_2000</code></td>
+                            <td><code>63</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>ScoreKeeper</code></td>
+                            <td><code>ACHIEVEMENT_WOOD_CHIPPIN</code></td>
+                            <td><code>64</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>ScoreKeeper</code></td>
+                            <td><code>ACHIEVEMENT_STEADY_MOBBIN</code></td>
+                            <td><code>65</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>ScoreKeeper</code></td>
+                            <td><code>ACHIEVEMENT_ENGINE_FUN</code></td>
+                            <td><code>66</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>ScoreKeeper</code></td>
+                            <td><code>ACHIEVEMENT_MALL_RISING</code></td>
+                            <td><code>67</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>ScoreKeeper</code></td>
+                            <td><code>ACHIEVEMENT_CLOWN_AROUND</code></td>
+                            <td><code>68</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>ScoreKeeper</code></td>
+                            <td><code>ACHIEVEMENT_NICE_CANS</code></td>
+                            <td><code>69</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>ScoreKeeper</code></td>
+                            <td><code>ACHIEVEMENT_SIM_SANDWICH</code></td>
+                            <td><code>70</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>ScoreKeeper</code></td>
+                            <td><code>ACHIEVEMENT_MY_PRECIOUS</code></td>
+                            <td><code>71</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>ScoreKeeper</code></td>
+                            <td><code>ACHIEVEMENT_SHOOTERS_REJOICE</code></td>
+                            <td><code>73</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>ScoreKeeper</code></td>
+                            <td><code>ACHIEVEMENT_MAKI_ROLL_MANIA</code></td>
+                            <td><code>74</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>ScoreKeeper</code></td>
+                            <td><code>ACHIEVEMENT_HOT_COFFEE</code></td>
+                            <td><code>75</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>ScoreKeeper</code></td>
+                            <td><code>ACHIEVEMENT_BACK_TO_THE_FUTURAMA</code></td>
+                            <td><code>76</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>ScoreKeeper</code></td>
+                            <td><code>ACHIEVEMENT_HEAVENLY_JOY</code></td>
+                            <td><code>77</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>GameFlow</code></td>
+                            <td><code>CONTEXT_EPISODE_CHOCOLATE</code></td>
+                            <td><code>0</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>GameFlow</code></td>
+                            <td><code>CONTEXT_EPISODE_BARTMAN</code></td>
+                            <td><code>1</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>GameFlow</code></td>
+                            <td><code>CONTEXT_EPISODE_80BITES</code></td>
+                            <td><code>2</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>GameFlow</code></td>
+                            <td><code>CONTEXT_EPISODE_TREEHUGGER</code></td>
+                            <td><code>3</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>GameFlow</code></td>
+                            <td><code>CONTEXT_EPISODE_MOBRULES</code></td>
+                            <td><code>4</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>GameFlow</code></td>
+                            <td><code>CONTEXT_EPISODE_CHEATERCHEATER</code></td>
+                            <td><code>5</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>GameFlow</code></td>
+                            <td><code>CONTEXT_EPISODE_DOLPHIN</code></td>
+                            <td><code>6</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>GameFlow</code></td>
+                            <td><code>CONTEXT_EPISODE_DONUT</code></td>
+                            <td><code>7</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>GameFlow</code></td>
+                            <td><code>CONTEXT_EPISODE_SPRINGFIELDSTOODSTILL</code></td>
+                            <td><code>8</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>GameFlow</code></td>
+                            <td><code>CONTEXT_EPISODE_BARGAINBIN</code></td>
+                            <td><code>9</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>GameFlow</code></td>
+                            <td><code>CONTEXT_EPISODE_NEVERQUEST</code></td>
+                            <td><code>10</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>GameFlow</code></td>
+                            <td><code>CONTEXT_EPISODE_GRANDTHEFTSCRATCHY</code></td>
+                            <td><code>11</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>GameFlow</code></td>
+                            <td><code>CONTEXT_EPISODE_MEDALOFHOMER</code></td>
+                            <td><code>12</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>GameFlow</code></td>
+                            <td><code>CONTEXT_EPISODE_HAPPYFUNFUN</code></td>
+                            <td><code>13</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>GameFlow</code></td>
+                            <td><code>CONTEXT_EPISODE_RHYMESWITHCOMPLAINING</code></td>
+                            <td><code>14</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>GameFlow</code></td>
+                            <td><code>CONTEXT_EPISODE_MEETTHYPLAYER</code></td>
+                            <td><code>15</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>GameFlow</code></td>
+                            <td><code>CONTEXT_EPISODE_SPRINGFIELD_HUB</code></td>
+                            <td><code>16</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>GameFlow</code></td>
+                            <td><code>CONTEXT_EPISODE_GAME_HUB</code></td>
+                            <td><code>17</code></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+        <section id="verified-corpus">
+            <h2>Verified source corpus</h2>
+            <p>[PROVEN] The three EU root scripts are byte-identical to US retail and REA/source copies. No embedded Lua files or bytecode were found in 25,988 asset records in 550 EU STR archives.</p>
+            <div class="table-scroll" role="region" aria-label="Audited sample provenance" tabindex="0">
+                <table>
+                    <caption>Audited sample provenance</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Source path</th>
+                            <th scope="col">Bytes</th>
+                            <th scope="col">SHA-256</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>Source/PS3/EU/1/PS3_GAME/USRDIR/simpsons_gameflow.lua</code></td>
+                            <td><code>30050</code></td>
+                            <td><code>11a6872ed4ec510836cdc65a263544107e102a23de8e66a09e70ed2e9d0098b7</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>Source/PS3/EU/1/PS3_GAME/USRDIR/simpsons_gameflow_helpers.lua</code></td>
+                            <td><code>3765</code></td>
+                            <td><code>56c8bd124ef87456a8df7b36b9b9fabc0a4e1120885f4a5c2def38d395f74dc3</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>Source/PS3/EU/1/PS3_GAME/USRDIR/simpsons_scores.lua</code></td>
+                            <td><code>54009</code></td>
+                            <td><code>20b0ea2303f9fa27d5dab7d1df5b55265cfc29ce3342c5bbb362c88f0c3c07fa</code></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="table-scroll" role="region" aria-label="NPEB90029 demo scripts" tabindex="0">
+                <table>
+                    <caption>NPEB90029 demo scripts</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Demo source path</th>
+                            <th scope="col">Bytes</th>
+                            <th scope="col">SHA-256</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>Source/PS3/DEMO/1/NPEB90029/USRDIR/simpsons_gameflow.lua</code></td>
+                            <td><code>4367</code></td>
+                            <td><code>cf18ac5f8c5cd2460e2026d079a02b4ee2ac4e47db7aee15506051c0bf0d079b</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>Source/PS3/DEMO/1/NPEB90029/USRDIR/simpsons_gameflow_helpers.lua</code></td>
+                            <td><code>3765</code></td>
+                            <td><code>56c8bd124ef87456a8df7b36b9b9fabc0a4e1120885f4a5c2def38d395f74dc3</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>Source/PS3/DEMO/1/NPEB90029/USRDIR/simpsons_scores.lua</code></td>
+                            <td><code>51454</code></td>
+                            <td><code>46aea7218bca709bec7888267edbf69fd384f8b9f2a9ad1334564d831ea57df8</code></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <p>The demo helper matches retail; its gameflow and scores scripts differ.</p>
+        </section>
         <section id="related-formats">
             <h2 id="related-formats-2">Related formats</h2>
+            <p><a href="../BIN/index.html">EBOOT executable runtime</a>.</p>
             <div class="table-scroll" role="region" aria-label="Scrollable data table" tabindex="0">
                 <table>
                     <caption>Related formats and strength of the connection</caption>

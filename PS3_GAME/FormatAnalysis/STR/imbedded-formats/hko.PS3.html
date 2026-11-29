@@ -32,6 +32,7 @@
                 <li><a href="#collision-audit-2026-10-22">2026 collision investigation</a></li>
                 <li><a href="#object-layout">Object and primitive layouts</a></li>
                 <li><a href="#joins-and-limits">Model associations and limits</a></li>
+                <li><a href="#verified-corpus">Verified source corpus</a></li>
                 <li><a href="#related-formats-2">Related formats</a></li>
                 <li><a href="#operation-support-2">Tools and integrations</a></li>
                 <li><a href="#evidence-and-limitations">Evidence and limitations</a></li>
@@ -114,6 +115,41 @@
         <p>All 16 body names begin <code>CHARACTER|MODEL|skel_lotr4|reference|AITrajectory|m_pelvis</code> and continue through bone-like paths to <code>ignore_collision_*</code> labels. This supports a skeletal collision association, but strings named <code>AITrajectory</code> or <code>ignore_collision</code> do not by themselves demonstrate AI trajectories, disabled collision, runtime filtering or a bone-index lookup rule. The repeated file's presence in Marge directories also does not prove its dimensions are the final Marge collision volumes.</p>
         <p>For collision extraction alongside <a href="preinstanced.html">preinstanced models</a>, resolve named bodies to shape records through fixups, retain primitive radii/half-extents and candidate body transforms, and establish a separate association to skeleton/scene resources. <a href="acs.PS3.html#collision-audit-2026-10-22">ACS</a> is a separate compact record format in nearby directories, not this Havok packfile layout. No binary cross-reference or universal HKO/ACS merge rule was established.</p>
         <p>The local source <code>reversing/TSGFileViewer/Scripts/Editor/Collision/CollisionLoader.cs</code> attempts partial box/sphere/mesh/convex visualization. Its origin placement and box-size multiplier <code>1 + convexRadius</code> are viewer approximations, not validated physical semantics. A full physics loader still needs class coverage outside the selected set, motion/filter/material meanings, verified transforms and runtime bindings. Static versus animated is not a proven universal distinction between HKT and HKO.</p>
+        <section id="verified-corpus">
+            <h2>Verified source corpus</h2>
+            <p>These observations are scoped to the inspected local source corpus; paths below identify that corpus and are not links. <code>Source/PS3/REA/source</code> is mixed: its <code>ntsc_en</code> extracted folders are US-derived, while its retail archives match EU.</p>
+            <p>[PROVEN] 1,899/1,899 (1,021 .hko.PS3 + 878 .hkt.PS3) files wrap Havok-4.1.0-r1 packfiles (magic 0x57E0E057 0x10C0C010 at +0x10, layout 04000101, sections __classnames__/__types__/__data__) inside a 16-byte prefix (486b7810 09000000 ...).</p>
+            <p>This full-corpus framing check is separate from the deeper collision-directory object inspection of 112 HKT and 25 HKO files.</p>
+            <div class="table-scroll" role="region" aria-label="Audited sample provenance" tabindex="0">
+                <table>
+                    <caption>Audited sample provenance</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Source path</th>
+                            <th scope="col">Bytes</th>
+                            <th scope="col">SHA-256</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>Source/PS3/REA/source/A2_Characters/GlobalFolder/chars/homer_str/build/PS3/ntsc_en/assets/chars/homer/bound/export/homer_lods.hko.PS3</code></td>
+                            <td><code>14416</code></td>
+                            <td><code>9a043f8b29a0770126bd95681c960cd8a9df37bf3dd6bb56c340ff0a80df6b88</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>Source/PS3/REA/source/A2_Characters/GlobalFolder/chars/homer_str/build/PS3/ntsc_en/assets/chars/homer_ball/bound/export/homer_ball_lods.hko.PS3</code></td>
+                            <td><code>2768</code></td>
+                            <td><code>1c2dc31130f953525de1e9471a4fd9180a6431534096308f2cfe202dce547d0a</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>Source/PS3/REA/source/A2_Characters/GlobalFolder/chars/homer_str/build/PS3/ntsc_en/assets/chars/homer_gummi/bound/export/homer_gummi_lods.hko.PS3</code></td>
+                            <td><code>33776</code></td>
+                            <td><code>5e011e7e0ee8a62f766e85cda596458e6a8a4cd8dc0943e37646716297d3da8d</code></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
         <section id="related-formats">
             <h2 id="related-formats-2">Related formats</h2>
             <div class="table-scroll" role="region" aria-label="Scrollable data table" tabindex="0">

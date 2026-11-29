@@ -29,6 +29,7 @@
         <nav class="page-toc" aria-label="On this page">
             <strong>On this page</strong>
             <ul>
+                <li><a href="#verified-corpus">Verified source corpus</a></li>
                 <li><a href="#related-formats-2">Related formats</a></li>
                 <li><a href="#operation-support-2">Tools and integrations</a></li>
                 <li><a href="#evidence-and-limitations">Evidence and limitations</a></li>
@@ -37,6 +38,41 @@
                 <li><a href="#variants-and-unresolved-fields">Variants and unresolved fields</a></li>
             </ul>
         </nav>
+        <section id="verified-corpus">
+            <h2>Verified source corpus</h2>
+            <p>These observations are scoped to the inspected local source corpus; paths below identify that corpus and are not links. <code>Source/PS3/REA/source</code> is mixed: its <code>ntsc_en</code> extracted folders are US-derived, while its retail archives match EU.</p>
+            <p>[PROVEN] 172/172 EU retail .vp6 files use EA SCHl/GSTR/MVhd/vp60 stream framing (154 at 1280x720 HD, 18 at 640x480 SD), matching Pass 56 (0x003892EC _sd.vp6 branch + vp6_y_cr_cb_FS).</p>
+            <p>Static EBOOT observations: the <code>_sd.vp6</code> branch is at <code>0x003892EC</code> and the shader is named <code>vp6_y_cr_cb_FS</code>.</p>
+            <div class="table-scroll" role="region" aria-label="Audited sample provenance" tabindex="0">
+                <table>
+                    <caption>Audited sample provenance</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Source path</th>
+                            <th scope="col">Bytes</th>
+                            <th scope="col">SHA-256</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>Source/PS3/EU/1/PS3_GAME/USRDIR/movies/en/80b_igc01.vp6</code></td>
+                            <td><code>15527288</code></td>
+                            <td><code>db44f88d10795c1b1b1d190074f6d60d31820f89b9011a8e71b00a59cbe28d4f</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>Source/PS3/EU/1/PS3_GAME/USRDIR/movies/en/80b_igc03.vp6</code></td>
+                            <td><code>26758008</code></td>
+                            <td><code>e7c3993301a6887c6594d3db4a1110e3869bb6a7b5b0f0deac9c4fb3325c6451</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>Source/PS3/EU/1/PS3_GAME/USRDIR/movies/en/attractloop.vp6</code></td>
+                            <td><code>47091708</code></td>
+                            <td><code>a30a34630f4d931c94c5a35dfb4869e34e6ae452b74e5fe43074c89a2554ce23</code></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
         <section id="related-formats">
             <h2 id="related-formats-2">Related formats</h2>
             <div class="table-scroll" role="region" aria-label="Scrollable data table" tabindex="0">

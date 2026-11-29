@@ -29,6 +29,7 @@
         <nav class="page-toc" aria-label="On this page">
             <strong>On this page</strong>
             <ul>
+                <li><a href="#verified-corpus">Verified source corpus</a></li>
                 <li><a href="#related-formats-2">Related formats</a></li>
                 <li><a href="#operation-support-2">Tools and integrations</a></li>
                 <li><a href="#evidence-and-limitations">Evidence and limitations</a></li>
@@ -46,6 +47,201 @@
                 <li><a href="#summary-parsing-workflow">Summary: Parsing Workflow</a></li>
             </ul>
         </nav>
+        <section id="verified-corpus">
+            <h2>Verified source corpus</h2>
+            <p>These observations are scoped to the inspected local source corpus; paths below identify that corpus and are not links. <code>Source/PS3/REA/source</code> is mixed: its <code>ntsc_en</code> extracted folders are US-derived, while its retail archives match EU.</p>
+            <p>[PROVEN] 550/550 EU retail .str archives parsed with SToc magic, version 7, platform_id=6, 2,787 sections, and 2,536/2,536 RefPack (0x10FB) sections decompressed with exact output sizes.</p>
+            <p>[PROVEN] All 550 EU .str archives are byte-identical (SHA-256) to the 550 .str files in Source/PS3/REA/source.</p>
+            <p>[PROVEN] 25,988 0x1607 asset records and 452 0x2207 SimGroup records parsed cleanly across 36 ResourceTypes.</p>
+            <p>[PROVEN] 0 embedded .lua files or Lua bytecode/script payloads exist in any of the 25,988 .str asset records.</p>
+            <p>[PROVEN] The 2,787 sections comprise 2,536 RefPack and 251 raw sections. Static EBOOT code at <code>0x005EB6E4</code> and <code>0x00820E1C</code> also supports bit <code>0x8000</code> for 32-bit length; all shipped compressed EU sections use <code>0x10FB</code>. Runtime keys <code>0x0716</code>/<code>0x0722</code> correspond to stream BE16 <code>0x1607</code>/<code>0x2207</code>.</p>
+            <div class="table-scroll" role="region" aria-label="EU asset resource counts" tabindex="0">
+                <table>
+                    <caption>EU asset resource counts</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">ResourceType</th>
+                            <th scope="col">Records</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>VFX</code></td>
+                            <td><code>8770</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>EARS_MESH</code></td>
+                            <td><code>5533</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>MetaModel</code></td>
+                            <td><code>2617</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>RCB</code></td>
+                            <td><code>1226</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>BNK</code></td>
+                            <td><code>1213</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>HKO</code></td>
+                            <td><code>1021</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>HKT</code></td>
+                            <td><code>878</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>rwID_TEXDICTIONARY</code></td>
+                            <td><code>858</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>LH2</code></td>
+                            <td><code>654</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>CHA</code></td>
+                            <td><code>529</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>CHT</code></td>
+                            <td><code>528</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>GRAPH</code></td>
+                            <td><code>425</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>RCM</code></td>
+                            <td><code>346</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>ACS</code></td>
+                            <td><code>267</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>SBK</code></td>
+                            <td><code>157</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>TRINITY_SEQ_MASTER</code></td>
+                            <td><code>153</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>BSP</code></td>
+                            <td><code>113</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>BBN</code></td>
+                            <td><code>110</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>SMB</code></td>
+                            <td><code>99</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>MIX</code></td>
+                            <td><code>89</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>TOB</code></td>
+                            <td><code>77</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>AMX</code></td>
+                            <td><code>58</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>UIX</code></td>
+                            <td><code>54</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>VariableDictionary</code></td>
+                            <td><code>53</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>ISM</code></td>
+                            <td><code>44</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>StreamTOC</code></td>
+                            <td><code>20</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>LightTOC</code></td>
+                            <td><code>19</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>MSX</code></td>
+                            <td><code>19</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>UIE</code></td>
+                            <td><code>18</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>SHK</code></td>
+                            <td><code>16</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>FFN</code></td>
+                            <td><code>12</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>OCC</code></td>
+                            <td><code>5</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>AUC</code></td>
+                            <td><code>2</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>HUD</code></td>
+                            <td><code>2</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>LHR</code></td>
+                            <td><code>2</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>CEC</code></td>
+                            <td><code>1</code></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+            <div class="table-scroll" role="region" aria-label="Audited sample provenance" tabindex="0">
+                <table>
+                    <caption>Audited sample provenance</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Source path</th>
+                            <th scope="col">Bytes</th>
+                            <th scope="col">SHA-256</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>Source/PS3/EU/1/PS3_GAME/USRDIR/bargainbin/bargainbin/Challenge_Mode/Challenge_Mode_Design.str</code></td>
+                            <td><code>5251072</code></td>
+                            <td><code>0f52832b3d756667318af7fd97a1e29abf0c3b4ee457f4e84aefc19fcea67af9</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>Source/PS3/EU/1/PS3_GAME/USRDIR/bargainbin/bargainbin/Story_mode/Story_mode_design/IGC/igc_11_folderstream/bin_igc11_shot01.str</code></td>
+                            <td><code>2048</code></td>
+                            <td><code>2dbe19278c2678dc78f7f1f344c7ed00e64483d29791dd4db079ffdff4246013</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>Source/PS3/EU/1/PS3_GAME/USRDIR/bargainbin/bargainbin/Story_mode/Story_mode_design/IGC/igc_11_folderstream.str</code></td>
+                            <td><code>6144</code></td>
+                            <td><code>c9c181543dc5f46cfd2bb130cd6de807cf203924694f17f5e54005dfe995a814</code></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
         <section id="related-formats">
             <h2 id="related-formats-2">Related formats</h2>
             <div class="table-scroll" role="region" aria-label="Scrollable data table" tabindex="0">

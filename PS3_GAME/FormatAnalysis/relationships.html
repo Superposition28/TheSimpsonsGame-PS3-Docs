@@ -76,5 +76,10 @@ movie clock + timed text + glyph rendering ──&gt; subtitle presentation</pre
             </table>
         </div>
         <p>See the optional <a href="../../integrations/remake-engine/index.html">Remake Engine integration</a> for implementation-specific commands and outputs. Cross-platform concepts can overlap while native layouts differ; compare <a href="STR/imbedded-formats/xbox/itxd.html">Xbox ITXD</a> with PS3 TXD before sharing a decoder.</p>
+        <section id="verified-joins">
+            <h2>Verified source joins</h2>
+            <p>Retail Lua scripts call EBOOT GameFlow, ScoreKeeper and CostumeRegistry bindings; 550 EU STR archives contain no embedded Lua payloads. The 19 MSB/MUS pairs match at the audited offset, using the indexing explained in the MSB and MUS pages.</p>
+            <p>The EU STR audit covers 550 archives, 25,988 asset records and 452 SimGroups. The extracted EARS_MESH corpus contains 20,490 chunks and 678,970 in-bounds relocations; TXD covers 858 files and 7,318 rasters. LH2 checks cover 654 EU embedded and 594 REA/source tables. REA/source extracted <code>ntsc_en</code> folders have US provenance; its EU-matching archives are separate inputs.</p>
+        </section>
     </body>
 </html>

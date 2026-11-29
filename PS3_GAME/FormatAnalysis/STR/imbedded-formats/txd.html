@@ -29,6 +29,7 @@
         <nav class="page-toc" aria-label="On this page">
             <strong>On this page</strong>
             <ul>
+                <li><a href="#verified-corpus">Verified source corpus</a></li>
                 <li><a href="#related-formats-2">Related formats</a></li>
                 <li><a href="#operation-support-2">Tools and integrations</a></li>
                 <li><a href="#evidence-and-limitations">Evidence and limitations</a></li>
@@ -44,6 +45,44 @@
                 <li><a href="#complete-parsing-example-pseudocode">Complete Parsing Example (Pseudocode)</a></li>
             </ul>
         </nav>
+        <section id="verified-corpus">
+            <h2>Verified source corpus</h2>
+            <p>These observations are scoped to the inspected local source corpus; paths below identify that corpus and are not links. <code>Source/PS3/REA/source</code> is mixed: its <code>ntsc_en</code> extracted folders are US-derived, while its retail archives match EU.</p>
+            <p>[PROVEN] 858/858 (100%) .txd files and 7,318/7,318 native rasters pass strict RW 0x16 -&gt; 0x01 -&gt; count-controlled 0x15 traversal (RW version 0x1C02002D, deviceId=10).</p>
+            <p>[PROVEN] 7,318/7,318 (100%) rasters store mip0 byte size as LITTLE-ENDIAN uint32 at hdr+0x58 (marker+0x5C), and 7,318/7,318 match exact DXT1/3/5 or 32bpp/8bpp mip-pyramid sizes.</p>
+            <p>[PROVEN] Actual pixel format byte lives at hdr+0x4F (marker+0x53): 0x52=DXT1 (3,223), 0x53=DXT3 (2,333), 0x86=ARGB8888 (1,112), 0x54=DXT5 (625), 0x02=A8/L8 (25).</p>
+            <p>[PROVEN] Resolved 0x82 ambiguity: 0/7,318 textures use RGB565 or PS3 GCM A1R5G5B5. Byte 0x82 only appears at hdr+0x4A (marker+0x4E, 2,949 occurrences) as an RW mipmapped-raster flag paired exclusively with 0x52 (DXT1).</p>
+            <p>The <code>bart_bc0_grp0_ss1_h0.txd</code> sample hash also matches the EU extracted sample in the source reference. The fixed offsets above supersede speculative format-byte interpretations; the existing metadata table uses marker-relative <code>+0x50</code> as its base.</p>
+            <div class="table-scroll" role="region" aria-label="Audited sample provenance" tabindex="0">
+                <table>
+                    <caption>Audited sample provenance</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Source path</th>
+                            <th scope="col">Bytes</th>
+                            <th scope="col">SHA-256</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>Source/PS3/REA/source/A2_Characters/GlobalFolder/chars/bart_bc0_grp0_ss1_h0_str/build/PS3/ntsc_en/assets_rws/simpsons_chars/simpsons_chars/texture_dictionary/GlobalFolder/chars/bart_bc0_grp0_ss1_h0.txd</code></td>
+                            <td><code>990004</code></td>
+                            <td><code>a36b4e83c93477adb43013c213beda9cecb1b90870a5fb42f6bf5301d5df6d07</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>Source/PS3/REA/source/A2_Characters/GlobalFolder/chars/bart_bc1_grp0_ss1_h0_str/build/PS3/ntsc_en/assets_rws/simpsons_chars/simpsons_chars/texture_dictionary/GlobalFolder/chars/bart_bc1_grp0_ss1_h0.txd</code></td>
+                            <td><code>990004</code></td>
+                            <td><code>a36b4e83c93477adb43013c213beda9cecb1b90870a5fb42f6bf5301d5df6d07</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>Source/PS3/REA/source/A2_Characters/GlobalFolder/chars/bart_bc1_grp1_ss1_h0_str/build/PS3/ntsc_en/assets_rws/simpsons_chars/simpsons_chars/texture_dictionary/GlobalFolder/chars/bart_bc1_grp1_ss1_h0.txd</code></td>
+                            <td><code>992848</code></td>
+                            <td><code>b8675c326088e850b867f981d1d7feeaf78c4f7aa1bd8dde3b343fe3cd729f41</code></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
         <section id="related-formats">
             <h2 id="related-formats-2">Related formats</h2>
             <div class="table-scroll" role="region" aria-label="Scrollable data table" tabindex="0">
@@ -446,7 +485,7 @@ function parse_txd(file_data) {
 
     // Scan entire file for texture name signatures
     pos = 0
-    while (pos < len(file_data)) {
+    while (pos &lt; len(file_data)) {
         if (matches_pattern(file_data, pos, "2D 00 02 1C 00 00 00 0A")) {
             name_signature_offset = pos
             pos += 12  // 8-byte marker and 4 filter/address bytes
@@ -464,13 +503,13 @@ function parse_txd(file_data) {
             if not supported_metadata_at(meta_start):
                 meta_start = NOT_FOUND
 
-            while (pos < len(file_data) && file_data[pos] == 0x00) {
+            while (pos &lt; len(file_data) &amp;&amp; file_data[pos] == 0x00) {
                 pos += 1
             }
 
             if (meta_start == NOT_FOUND):
                 search_pos = pos
-                while (search_pos < min(pos + 4096, len(file_data))):
+                while (search_pos &lt; min(pos + 4096, len(file_data))):
                     if file_data[search_pos] == 0x01 and is_supported_format(file_data[search_pos + 1]):
                         meta_start = search_pos - 2
                         break

@@ -29,6 +29,7 @@
         <nav class="page-toc" aria-label="On this page">
             <strong>On this page</strong>
             <ul>
+                <li><a href="#verified-corpus">Verified source corpus</a></li>
                 <li><a href="#related-formats-2">Related formats</a></li>
                 <li><a href="#operation-support-2">Tools and integrations</a></li>
                 <li><a href="#evidence-and-limitations">Evidence and limitations</a></li>
@@ -39,6 +40,121 @@
                 <li><a href="#quickbms-extraction-vgmstream-verification">QuickBMS Extraction &amp; vgmstream Verification</a></li>
             </ul>
         </nav>
+        <section id="verified-corpus">
+            <h2>Verified source corpus</h2>
+            <p>These observations are scoped to the inspected local source corpus; paths below identify that corpus and are not links. <code>Source/PS3/REA/source</code> is mixed: its <code>ntsc_en</code> extracted folders are US-derived, while its retail archives match EU.</p>
+            <p>[PROVEN] All 19 <code>REA/source</code> MSBs pair with EU retail MUS files by name, and <code>mus[0:4] == MSB[0x50 + sections[8] + 16 : 0x50 + sections[8] + 20]</code> in 19/19 pairs. The verifier reads nine BE32 words starting at PFDx <code>+0x08</code>: its <code>sections[7]</code> is the existing table’s <code>Section4Offset</code> at <code>+0x24</code>, and <code>sections[8]</code> is <code>Section5Offset</code> at <code>+0x28</code>. They are not the existing table’s Section 7 and Section 8 offsets. Sections 5 and 6 each occupy four bytes, so this expression reaches <code>Section7Offset + 8</code>, the documented MusFileId.</p>
+            <p>Using audit <code>sections[7] + 16</code> matches 16/19 because Section 4 is empty there. In <code>moh_mus.msb</code> and <code>hub_mus.msb</code> Section 4 occupies 20 bytes, and in <code>spr_mus.msb</code> it occupies 140 bytes. These bytes shift Section 5; the first expression remains correct.</p>
+            <div class="table-scroll" role="region" aria-label="Audited sample provenance" tabindex="0">
+                <table>
+                    <caption>Audited sample provenance</caption>
+                    <thead>
+                        <tr>
+                            <th scope="col">Source path</th>
+                            <th scope="col">Bytes</th>
+                            <th scope="col">SHA-256</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td><code>Source/PS3/REA/source/A2_Frontend/frontend_str/build/PS3/ntsc_en/assets/shared/audio/pathfinder/menu/menu_mus.msb</code></td>
+                            <td><code>4766</code></td>
+                            <td><code>fbe9b52dc2e1e63871c7a4caeb4c9f621b146a4994dd19d4c21b432a109cc866</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>Source/PS3/REA/source/L01_LandOfChocolate/loc_str/build/PS3/ntsc_en/assets/shared/audio/pathfinder/eps_land_of_chocolate/loc_mus.msb</code></td>
+                            <td><code>2950</code></td>
+                            <td><code>d5463091aa959e1780ff912a1008f15c537760462bc1e6e3df212aa4a83acebf</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>Source/PS3/REA/source/L02_BartmanBegins/brt_str/build/PS3/ntsc_en/assets/shared/audio/pathfinder/eps_bartman/brt_mus.msb</code></td>
+                            <td><code>5866</code></td>
+                            <td><code>53e9a60a0d68298217ddb2c0a1dd90eae9fde69c33266942bbd7adb220b5fb84</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>Source/PS3/REA/source/L03_HungryHungryHomer/eighty_bites_str/build/PS3/ntsc_en/assets/shared/audio/pathfinder/eps_eighty_bites/80b_mus.msb</code></td>
+                            <td><code>12527</code></td>
+                            <td><code>3f32605ee22a04cb898705fe73790d0398a71c981996708e6cd99886b0b416dd</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>Source/PS3/REA/source/L04_TreeHugger/tree_hugger_str/build/PS3/ntsc_en/assets/shared/audio/pathfinder/eps_treehugger/treetemp.msb</code></td>
+                            <td><code>9475</code></td>
+                            <td><code>de0186958ef43a7e807259a098076df76fcfd9f2e8d4439970368ed3023b7da5</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>Source/PS3/REA/source/L05_MobRules/mob_rules_str/build/PS3/ntsc_en/assets/shared/audio/pathfinder/eps_mob_rules/mob_mus.msb</code></td>
+                            <td><code>12747</code></td>
+                            <td><code>76c2253e725e6208a0fa19ffe7645e1b9eb3fd44ead9ade3b5e085d88124b2c0</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>Source/PS3/REA/source/L06_EnterTheCheatrix/cheater_str/build/PS3/ntsc_en/assets/shared/audio/pathfinder/eps_cheater/cheater.msb</code></td>
+                            <td><code>3955</code></td>
+                            <td><code>b3c333688694ccdc17194b04cbeefd9611e478ad730cc5b55d31543c2927cf74</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>Source/PS3/REA/source/L07_DayOfTheDolphin/dayofthedolphins_str/build/PS3/ntsc_en/assets/shared/audio/pathfinder/eps_treehugger/treetemp.msb</code></td>
+                            <td><code>9475</code></td>
+                            <td><code>de0186958ef43a7e807259a098076df76fcfd9f2e8d4439970368ed3023b7da5</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>Source/PS3/REA/source/L08_TheColossalDonut/colossaldonut_str/build/PS3/ntsc_en/assets/shared/audio/pathfinder/eps_mob_rules/mob_mus.msb</code></td>
+                            <td><code>12747</code></td>
+                            <td><code>76c2253e725e6208a0fa19ffe7645e1b9eb3fd44ead9ade3b5e085d88124b2c0</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>Source/PS3/REA/source/L09_Invasion/dayspringfieldstoodstill_str/build/PS3/ntsc_en/assets/shared/audio/pathfinder/eps_springfield_stood_still/sss_mus.msb</code></td>
+                            <td><code>7670</code></td>
+                            <td><code>50cf504289d324992db720efca7ef76616f2bad09f917b50987d69157ad5f869</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>Source/PS3/REA/source/L10_BargainBin/bargainbin_str/build/PS3/ntsc_en/assets/shared/audio/pathfinder/eps_bargain_bin/bargain_bin.msb</code></td>
+                            <td><code>3545</code></td>
+                            <td><code>457246ba8402abd80aad6201b4cabf4a35b61f068eda01fe99db7d0854550508</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>Source/PS3/REA/source/L11_NeverQuest/neverquest_str/build/PS3/ntsc_en/assets/shared/audio/pathfinder/eps_neverquest/nvq_mus.msb</code></td>
+                            <td><code>9657</code></td>
+                            <td><code>6d2619e052fb8c8784f3566f3cd5877b13611e2399b318cde38270562e59ea40</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>Source/PS3/REA/source/L12_GrandTheftScratchy/grand_theft_scratchy_str/build/PS3/ntsc_en/assets/shared/audio/pathfinder/eps_grand_theft_scratchy/gts_mus.msb</code></td>
+                            <td><code>1261</code></td>
+                            <td><code>694e17d3b42db98fb0da5890c101fe1a930e283609dac449b256815ba5899024</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>Source/PS3/REA/source/L13_MedalOfHomer/medal_of_homer_str/build/PS3/ntsc_en/assets/shared/audio/pathfinder/eps_medal_of_homer/moh_mus.msb</code></td>
+                            <td><code>5695</code></td>
+                            <td><code>6f138198a3a5195c30afd97d1b3a79622078500f03cdeb2030ec1253d7c19465</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>Source/PS3/REA/source/L14_BigSuperHappy/bigsuperhappy_str/build/PS3/ntsc_en/assets/shared/audio/pathfinder/eps_big_super_happy/bsh_mus.msb</code></td>
+                            <td><code>6931</code></td>
+                            <td><code>4c2ce756f65b292d9f061de8a2c4b4fdb6a08ba30a53087c16cb15e00f4f540d</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>Source/PS3/REA/source/L15_Rhymes/rhymes_str/build/PS3/ntsc_en/assets/shared/audio/pathfinder/eps_rhymes/rwc_mus.msb</code></td>
+                            <td><code>7558</code></td>
+                            <td><code>d26c3fdf5f7d647a8c693ea7f2372b43273ac384d8edd60ee4e0607f9d18bd34</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>Source/PS3/REA/source/L16_MeetThyPlayer/meetthyplayer_str/build/PS3/ntsc_en/assets/shared/audio/pathfinder/eps_meetthyplayer/mtp_mus.msb</code></td>
+                            <td><code>8958</code></td>
+                            <td><code>79a2b73d5e92b1d91bc8da849963a6f2e72c706e2ab7f6a429c2952c7b8bdee6</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>Source/PS3/REA/source/LHub-00_GameHub/gamehub_str/build/PS3/ntsc_en/assets/shared/audio/pathfinder/eps_gamehub/hub_mus.msb</code></td>
+                            <td><code>1374</code></td>
+                            <td><code>90f7789abf277dfb7a19f8b3ef930ae937f7a62b69bfc8bfa969c095f8fab8c5</code></td>
+                        </tr>
+                        <tr>
+                            <td><code>Source/PS3/REA/source/LHub-00_SprHub/spr_hub_global_str/build/PS3/ntsc_en/assets/shared/audio/pathfinder/springfield_hub/spr_mus.msb</code></td>
+                            <td><code>8983</code></td>
+                            <td><code>34045f30cfd62c13fa2dd348f6e1296f3add61de7a62d9ac7c09f4357d846663</code></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
         <section id="related-formats">
             <h2 id="related-formats-2">Related formats</h2>
             <div class="table-scroll" role="region" aria-label="Scrollable data table" tabindex="0">
