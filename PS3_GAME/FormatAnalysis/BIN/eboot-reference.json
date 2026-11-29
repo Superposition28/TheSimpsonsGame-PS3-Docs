@@ -172,7 +172,7 @@
   "supplied_eu_us_wrapper_bytes_equal": true,
   "elf_targets": {
     "retail": {
-      "source_path": "Source/PS3/REA/EBOOT.elf",
+      "source_path": "reversing/REA/inputs/retail/EBOOT.elf",
       "size": 14070712,
       "sha256": "092a8dbf6530e897ab0395ed45b3941e0723b8d50d361b0e958a5a6991d90fbc",
       "ident_hex": "7f454c46020201660000000000000000",
@@ -3415,27 +3415,27 @@
   "retail_static_path_evidence": {
     "exports": [
       {
-        "path": "Source/PS3/REA/TMP/retail_ghidra/function_000149d0.md",
+        "path": "reversing/REA/evidence/exports/retail/retail_ghidra/function_000149d0.md",
         "sha256": "fc9cbd9fce644088d1b35b05f47aae9ce733419351e0bd8cfd5d08dbf163daa3",
         "verified_instruction_records": 14
       },
       {
-        "path": "Source/PS3/REA/TMP/startup_pass2/function_00014b18.md",
+        "path": "reversing/REA/evidence/exports/startup/startup_pass2/function_00014b18.md",
         "sha256": "eb1f0fd6732f3c05246c77162d6ebf05305a8a736bbaaca4c97d33e0848546ca",
         "verified_instruction_records": 99
       },
       {
-        "path": "Source/PS3/REA/TMP/startup_pass3/function_00054a9c.md",
+        "path": "reversing/REA/evidence/exports/startup/startup_pass3/function_00054a9c.md",
         "sha256": "7cd4b27db0aa2397cfd824f43be17643f13cb6d10adc511ef4e00fc4b3dd6c7b",
         "verified_instruction_records": 56
       },
       {
-        "path": "Source/PS3/REA/TMP/startup_pass7/function_00a73e40.md",
+        "path": "reversing/REA/evidence/exports/startup/startup_pass7/function_00a73e40.md",
         "sha256": "550fda2a64317133aa6eb8b135d5904e9a19daa1123aa8885e2a5f96f366684d",
         "verified_instruction_records": 26
       },
       {
-        "path": "Source/PS3/REA/TMP/retail_pass20/function_00010210.md",
+        "path": "reversing/REA/evidence/exports/retail/retail_pass20/function_00010210.md",
         "sha256": "95eaf77c1cbb088c724f24624e9733a197230311c34bfab9329815383b01a190",
         "verified_instruction_records": 11
       }
@@ -3460,7 +3460,7 @@
     ]
   },
   "retail_spu_carrier_references": {
-    "evidence_path": "Source/PS3/REA/TMP/spu_carrier_references_027/spu_carrier_references.json",
+    "evidence_path": "reversing/REA/evidence/studies/spu_carrier_references_027/spu_carrier_references.json",
     "evidence_sha256": "74f2709f13e71e3eced69258630b5a940e4b9805ca1e2461e8d0ca7df0930b03",
     "source_instruction_records_checked": 945,
     "loads": [
@@ -3577,7 +3577,7 @@
       {
         "entry": "0x009aac10",
         "entry_toc": "0x00b0da10",
-        "export": "retail_pass28_spu_protocol/function_009aac10.md",
+        "export": "evidence/exports/retail/retail_pass28_spu_protocol/function_009aac10.md",
         "export_sha256": "e71df9d0eb96479ea6dbe2d48e0a06144f8c513e994d8d5d8bd6091b81963088",
         "body_ranges": [
           {
@@ -4146,7 +4146,7 @@
       {
         "entry": "0x009aa848",
         "entry_toc": "0x00b0da10",
-        "export": "retail_pass28_spu_protocol/function_009aa848.md",
+        "export": "evidence/exports/retail/retail_pass28_spu_protocol/function_009aa848.md",
         "export_sha256": "dc8b4a02d5f60f48d9f32858bfcfb881629bc01b193c25213f582c03c3c152ac",
         "body_ranges": [
           {
@@ -4187,7 +4187,7 @@
       {
         "entry": "0x009aa5bc",
         "entry_toc": "0x00b0da10",
-        "export": "retail_pass28_spu_protocol/function_009aa5bc.md",
+        "export": "evidence/exports/retail/retail_pass28_spu_protocol/function_009aa5bc.md",
         "export_sha256": "751b0819744cb776d3dfd7189ea02586cc0e938c100cb26e4d502a9604cbb3be",
         "body_ranges": [
           {
@@ -4264,7 +4264,7 @@
       {
         "entry": "0x009ad6cc",
         "entry_toc": "0x00b0da10",
-        "export": "retail_pass28_spu_protocol/function_009ad6cc.md",
+        "export": "evidence/exports/retail/retail_pass28_spu_protocol/function_009ad6cc.md",
         "export_sha256": "142464acab4a78fc447ea5d68af2fd42dcf29ee1ad6eff46436023a3f685bd0c",
         "body_ranges": [
           {
@@ -4425,7 +4425,7 @@
       {
         "entry": "0x009aab74",
         "entry_toc": "0x00b0da10",
-        "export": "retail_pass28_spu_queue_helpers/function_009aab74.md",
+        "export": "evidence/exports/retail/retail_pass28_spu_queue_helpers/function_009aab74.md",
         "export_sha256": "4eb2d3ad957bef5bcfdaeaa1114bce8f3f32e7e36e3f795dd5b4bcad331bd680",
         "body_ranges": [
           {
@@ -4502,7 +4502,7 @@
       {
         "entry": "0x009aabb0",
         "entry_toc": "0x00b0da10",
-        "export": "retail_pass28_spu_queue_helpers/function_009aabb0.md",
+        "export": "evidence/exports/retail/retail_pass28_spu_queue_helpers/function_009aabb0.md",
         "export_sha256": "44dbf5b7679d7e9383bcaf92021dcf434744cbd5d680c19b194a69fa2ef841f1",
         "body_ranges": [
           {
@@ -4615,7 +4615,7 @@
       {
         "entry": "0x009ab744",
         "entry_toc": "0x00b0da10",
-        "export": "retail_pass28_spu_queue_helpers/function_009ab744.md",
+        "export": "evidence/exports/retail/retail_pass28_spu_queue_helpers/function_009ab744.md",
         "export_sha256": "28d9f408ee0cc1867e1b0f0fb1b2b2b1932aab9ca45e819a7d01a817bd0ab625",
         "body_ranges": [
           {
@@ -4820,7 +4820,7 @@
       {
         "entry": "0x009ab408",
         "entry_toc": "0x00b0da10",
-        "export": "retail_pass28_spu_queue_helpers/function_009ab408.md",
+        "export": "evidence/exports/retail/retail_pass28_spu_queue_helpers/function_009ab408.md",
         "export_sha256": "9178e4ce872065326dbdffd70683fd0aabd7115e79d15c012b57939bad9b6ec5",
         "body_ranges": [
           {
@@ -5057,7 +5057,7 @@
       {
         "entry": "0x009ac634",
         "entry_toc": "0x00b0da10",
-        "export": "retail_pass28_spu_queue_helpers/function_009ac634.md",
+        "export": "evidence/exports/retail/retail_pass28_spu_queue_helpers/function_009ac634.md",
         "export_sha256": "92e44f27897c9e768e5859e3e95715a813fdfce0bb49f4b5ec4bfc7630c9e3bb",
         "body_ranges": [
           {
@@ -5098,7 +5098,7 @@
       {
         "entry": "0x009aba6c",
         "entry_toc": "0x00b0da10",
-        "export": "retail_pass28_spu_queue_helpers/function_009aba6c.md",
+        "export": "evidence/exports/retail/retail_pass28_spu_queue_helpers/function_009aba6c.md",
         "export_sha256": "1e56f2c43db5791084622da12664359b9344ce1584439a49d064a475a64dc5cb",
         "body_ranges": [
           {
@@ -5263,7 +5263,7 @@
       {
         "entry": "0x00542b44",
         "entry_toc": "0x00b0da10",
-        "export": "retail_pass28_spu_queue_helpers/function_00542b44.md",
+        "export": "evidence/exports/retail/retail_pass28_spu_queue_helpers/function_00542b44.md",
         "export_sha256": "5ba0933bd2ab562230364c945d317ba42d19351b993b77924278f005c28d4645",
         "body_ranges": [
           {
@@ -5288,7 +5288,7 @@
       {
         "entry": "0x009ab4e4",
         "entry_toc": "0x00b0da10",
-        "export": "retail_pass28_spu_slots/function_009ab4e4.md",
+        "export": "evidence/exports/retail/retail_pass28_spu_slots/function_009ab4e4.md",
         "export_sha256": "dd1d4439098c73684849e37ffab65d7f676edb6337ca21a33afdec1d3e3e23f5",
         "body_ranges": [
           {
@@ -5525,7 +5525,7 @@
       {
         "entry": "0x009ab660",
         "entry_toc": "0x00b0da10",
-        "export": "retail_pass28_spu_slots/function_009ab660.md",
+        "export": "evidence/exports/retail/retail_pass28_spu_slots/function_009ab660.md",
         "export_sha256": "8923d73492c84eea1bb091bc9d00a0be029b0bd302b2f97ebaef8b4651427dd3",
         "body_ranges": [
           {
@@ -5770,7 +5770,7 @@
       {
         "entry": "0x009ac6d0",
         "entry_toc": "0x00b0da10",
-        "export": "retail_pass28_spu_slots/function_009ac6d0.md",
+        "export": "evidence/exports/retail/retail_pass28_spu_slots/function_009ac6d0.md",
         "export_sha256": "0c8a645710d21d1607bee34200f89db0278f21f0a41dede619d97ed989adcbf2",
         "body_ranges": [
           {
@@ -5851,7 +5851,7 @@
       {
         "entry": "0x009ac64c",
         "entry_toc": "0x00b0da10",
-        "export": "retail_pass28_spu_slots/function_009ac64c.md",
+        "export": "evidence/exports/retail/retail_pass28_spu_slots/function_009ac64c.md",
         "export_sha256": "4c0b504addceaeec1d523711f759d43c98bc885493c5a4b718a7651cba5727a6",
         "body_ranges": [
           {
@@ -5956,7 +5956,7 @@
       {
         "entry": "0x009ac6a4",
         "entry_toc": "0x00b0da10",
-        "export": "retail_pass28_spu_slots/function_009ac6a4.md",
+        "export": "evidence/exports/retail/retail_pass28_spu_slots/function_009ac6a4.md",
         "export_sha256": "a8e3bd6ec181009f66f738dbdea059a963259716187b17c2e2eee3e16cd4f49c",
         "body_ranges": [
           {
@@ -6017,7 +6017,7 @@
       {
         "entry": "0x009ac710",
         "entry_toc": "0x00b0da10",
-        "export": "retail_pass28_spu_slots/function_009ac710.md",
+        "export": "evidence/exports/retail/retail_pass28_spu_slots/function_009ac710.md",
         "export_sha256": "0cd9e3f1c18a6c50adfa6589b032720ed064f68bc58b14199e8698dabfd8cb04",
         "body_ranges": [
           {
@@ -6094,7 +6094,7 @@
       {
         "entry": "0x009ac76c",
         "entry_toc": "0x00b0da10",
-        "export": "retail_pass28_spu_slots/function_009ac76c.md",
+        "export": "evidence/exports/retail/retail_pass28_spu_slots/function_009ac76c.md",
         "export_sha256": "5d059b3af903d867d608df3fac8bbd9a4596b33260feee0e26c2f0ed5dc8f9b0",
         "body_ranges": [
           {
@@ -6723,7 +6723,7 @@
       {
         "entry": "0x009ac9d0",
         "entry_toc": "0x00b0da10",
-        "export": "retail_pass28_spu_slots/function_009ac9d0.md",
+        "export": "evidence/exports/retail/retail_pass28_spu_slots/function_009ac9d0.md",
         "export_sha256": "bb36e835af1e25e562b4d12bf4da4dad2ad2a3e3b8426825cd102e24e9a64409",
         "body_ranges": [
           {
@@ -7236,7 +7236,7 @@
       {
         "entry": "0x009ad394",
         "entry_toc": "0x00b0da10",
-        "export": "retail_pass28_spu_header_helpers/function_009ad394.md",
+        "export": "evidence/exports/retail/retail_pass28_spu_header_helpers/function_009ad394.md",
         "export_sha256": "4886fb8cece31ffdb8b2b567d23ccb085d43ca3644d03a5740abd49ba271da76",
         "body_ranges": [
           {
@@ -7941,7 +7941,7 @@
       {
         "entry": "0x009ad644",
         "entry_toc": "0x00b0da10",
-        "export": "retail_pass28_spu_header_helpers/function_009ad644.md",
+        "export": "evidence/exports/retail/retail_pass28_spu_header_helpers/function_009ad644.md",
         "export_sha256": "d0814fd302588fa30ddb5cbbfcab123f6811478795a6e60be67f447ec6ebdea6",
         "body_ranges": [
           {
@@ -8094,7 +8094,7 @@
       {
         "entry": "0x009ad298",
         "entry_toc": "0x00b0da10",
-        "export": "retail_pass28_spu_header_helpers/function_009ad298.md",
+        "export": "evidence/exports/retail/retail_pass28_spu_header_helpers/function_009ad298.md",
         "export_sha256": "dc623e368e7f688bf7817b5ffddb2aaac288caf0f9fda5dce867579d073b8828",
         "body_ranges": [
           {
@@ -8207,7 +8207,7 @@
       {
         "entry": "0x009ad2f8",
         "entry_toc": "0x00b0da10",
-        "export": "retail_pass28_spu_header_helpers/function_009ad2f8.md",
+        "export": "evidence/exports/retail/retail_pass28_spu_header_helpers/function_009ad2f8.md",
         "export_sha256": "a334c3bd7e810aab6e5ec22b4eca86a248218b96a2c30e169ecb984f634bfc35",
         "body_ranges": [
           {
@@ -8380,7 +8380,7 @@
       {
         "entry": "0x00623588",
         "entry_toc": "0x00b0da10",
-        "export": "retail_pass28_spu_finalize/function_00623588.md",
+        "export": "evidence/exports/retail/retail_pass28_spu_finalize/function_00623588.md",
         "export_sha256": "75335dfd6b6a29eaa7bb68ea05d54037f766c7882d2834833454c6b9dbf6afa3",
         "body_ranges": [
           {
@@ -8795,7 +8795,7 @@
       {
         "entry": "0x009abdc4",
         "entry_toc": "0x00b0da10",
-        "export": "retail_pass28_spu_finalize/function_009abdc4.md",
+        "export": "evidence/exports/retail/retail_pass28_spu_finalize/function_009abdc4.md",
         "export_sha256": "21411152bbcd766c0a03252a64a31b0c92d6657c2894b4f02446f5657b08b9fd",
         "body_ranges": [
           {
@@ -9296,7 +9296,7 @@
       {
         "entry": "0x009ad154",
         "entry_toc": "0x00b0da10",
-        "export": "retail_pass28_spu_finalize/function_009ad154.md",
+        "export": "evidence/exports/retail/retail_pass28_spu_finalize/function_009ad154.md",
         "export_sha256": "c49e2d1ffd1f1854190a3d651242b9f2541897044860a0ffa99e043147c348a1",
         "body_ranges": [
           {
@@ -9317,7 +9317,7 @@
       {
         "entry": "0x009ab5c0",
         "entry_toc": "0x00b0da10",
-        "export": "retail_pass28_spu_finalize/function_009ab5c0.md",
+        "export": "evidence/exports/retail/retail_pass28_spu_finalize/function_009ab5c0.md",
         "export_sha256": "926b53258e71d5000f3228a6c9289097bfe97691867573508b83a3811d444d06",
         "body_ranges": [
           {
@@ -9434,7 +9434,7 @@
       {
         "entry": "0x009aa5f8",
         "entry_toc": "0x00b0da10",
-        "export": "retail_pass28_spu_record_identity/function_009aa5f8.md",
+        "export": "evidence/exports/retail/retail_pass28_spu_record_identity/function_009aa5f8.md",
         "export_sha256": "acbeecc492a715466951c811bcbbad91f89494de3eaddc4247bb32d6c84c4ddc",
         "body_ranges": [
           {
@@ -9599,7 +9599,7 @@
       {
         "entry": "0x009abd4c",
         "entry_toc": "0x00b0da10",
-        "export": "retail_pass28_spu_record_identity/function_009abd4c.md",
+        "export": "evidence/exports/retail/retail_pass28_spu_record_identity/function_009abd4c.md",
         "export_sha256": "e6eab10712d09522ffdf49e7931e895f6a2fcc2d4b154559f13cd73afc1224ef",
         "body_ranges": [
           {
@@ -9736,7 +9736,7 @@
       {
         "entry": "0x009acbe0",
         "entry_toc": "0x00b0da10",
-        "export": "retail_pass28_spu_record_identity/function_009acbe0.md",
+        "export": "evidence/exports/retail/retail_pass28_spu_record_identity/function_009acbe0.md",
         "export_sha256": "89c0abf8282c6014ad0b49d7e4ed73004482cbe6085a9bbc436744493c6c0dbc",
         "body_ranges": [
           {
@@ -9781,7 +9781,7 @@
       {
         "entry": "0x009acf24",
         "entry_toc": "0x00b0da10",
-        "export": "retail_pass29_ppu_worker/function_009acf24.md",
+        "export": "evidence/exports/retail/retail_pass29_ppu_worker/function_009acf24.md",
         "export_sha256": "b6be34392dc12b572c2675cc1f8b173a4ea62e9c5b977c512a179592eedf2403",
         "body_ranges": [
           {
@@ -10222,7 +10222,7 @@
       {
         "entry": "0x009aa728",
         "entry_toc": "0x00b0da10",
-        "export": "retail_pass29_ppu_job_helpers/function_009aa728.md",
+        "export": "evidence/exports/retail/retail_pass29_ppu_job_helpers/function_009aa728.md",
         "export_sha256": "5b4f3010b74445a4ac52675238f8af5303bfa482dfd1d37e36fe37b21e3c99cd",
         "body_ranges": [
           {
@@ -10471,7 +10471,7 @@
       {
         "entry": "0x009aaa8c",
         "entry_toc": "0x00b0da10",
-        "export": "retail_pass29_ppu_job_helpers/function_009aaa8c.md",
+        "export": "evidence/exports/retail/retail_pass29_ppu_job_helpers/function_009aaa8c.md",
         "export_sha256": "9cfe1177798014fc820002079fac3cc266429e50e3ec7707f133b2faa744c619",
         "body_ranges": [
           {
@@ -10720,7 +10720,7 @@
       {
         "entry": "0x009ab044",
         "entry_toc": "0x00b0da10",
-        "export": "retail_pass29_ppu_job_helpers/function_009ab044.md",
+        "export": "evidence/exports/retail/retail_pass29_ppu_job_helpers/function_009ab044.md",
         "export_sha256": "f44be1a9dfeb0a6eb1bdb1d972c0ef2f5d1d84d51139fd9a9add83be0edb57c9",
         "body_ranges": [
           {
@@ -10845,7 +10845,7 @@
       {
         "entry": "0x009ab198",
         "entry_toc": "0x00b0da10",
-        "export": "retail_pass29_ppu_job_helpers/function_009ab198.md",
+        "export": "evidence/exports/retail/retail_pass29_ppu_job_helpers/function_009ab198.md",
         "export_sha256": "9c96d0cc2cec5f0f6ca4337a712cd86eb603c70eacf990700c13b6f6ff6e3a01",
         "body_ranges": [
           {
@@ -10870,7 +10870,7 @@
       {
         "entry": "0x009ac3fc",
         "entry_toc": "0x00b0da10",
-        "export": "retail_pass29_ppu_job_helpers/function_009ac3fc.md",
+        "export": "evidence/exports/retail/retail_pass29_ppu_job_helpers/function_009ac3fc.md",
         "export_sha256": "2fd228912190a1f069fcbb33594e27fc36ddaeac2332fa0b1621db27c8e401af",
         "body_ranges": [
           {
@@ -11455,7 +11455,7 @@
       {
         "entry": "0x009acea0",
         "entry_toc": "0x00b0da10",
-        "export": "retail_pass29_ppu_job_helpers/function_009acea0.md",
+        "export": "evidence/exports/retail/retail_pass29_ppu_job_helpers/function_009acea0.md",
         "export_sha256": "583fb8b64bd4a627a263a2648af00bbe2c9810ffa398c2ea725110fc435c2504",
         "body_ranges": [
           {
@@ -11604,7 +11604,7 @@
       {
         "entry": "0x009aa538",
         "entry_toc": "0x00b0da10",
-        "export": "retail_pass29_ppu_completion/function_009aa538.md",
+        "export": "evidence/exports/retail/retail_pass29_ppu_completion/function_009aa538.md",
         "export_sha256": "48235399797916ec06fab3f9c4e5e97ac5f0f3acb44cf3059685a98dbec0f55f",
         "body_ranges": [
           {
@@ -11753,7 +11753,7 @@
       {
         "entry": "0x009aa6c4",
         "entry_toc": "0x00b0da10",
-        "export": "retail_pass29_ppu_completion/function_009aa6c4.md",
+        "export": "evidence/exports/retail/retail_pass29_ppu_completion/function_009aa6c4.md",
         "export_sha256": "81df0e4ef6cfd8844c64ca2915d185f794209330ab1a052bb5ee1e8544d90a69",
         "body_ranges": [
           {
@@ -11870,7 +11870,7 @@
       {
         "entry": "0x009ab0b4",
         "entry_toc": "0x00b0da10",
-        "export": "retail_pass29_ppu_completion/function_009ab0b4.md",
+        "export": "evidence/exports/retail/retail_pass29_ppu_completion/function_009ab0b4.md",
         "export_sha256": "04edc828a9150cb64f25d82565584eef28263b614e8ef427773fba60747daba9",
         "body_ranges": [
           {
@@ -12023,7 +12023,7 @@
       {
         "entry": "0x009ab13c",
         "entry_toc": "0x00b0da10",
-        "export": "retail_pass29_ppu_completion/function_009ab13c.md",
+        "export": "evidence/exports/retail/retail_pass29_ppu_completion/function_009ab13c.md",
         "export_sha256": "56fa7ed47dc1a4b229ff4d1db4dd53e34c8e01378a50ac2df625421e9b32c695",
         "body_ranges": [
           {
@@ -12076,7 +12076,7 @@
       {
         "entry": "0x009ab160",
         "entry_toc": "0x00b0da10",
-        "export": "retail_pass29_ppu_completion/function_009ab160.md",
+        "export": "evidence/exports/retail/retail_pass29_ppu_completion/function_009ab160.md",
         "export_sha256": "2939f4a988b1090cb36c1fa53fabe9e5a873ff100589bcf0f538f6902f0b33d1",
         "body_ranges": [
           {
@@ -12117,7 +12117,7 @@
       {
         "entry": "0x009acc00",
         "entry_toc": "0x00b0da10",
-        "export": "retail_pass29_ppu_completion/function_009acc00.md",
+        "export": "evidence/exports/retail/retail_pass29_ppu_completion/function_009acc00.md",
         "export_sha256": "e2d79a181c2771a693db7939d815bf232a6515c9aec26e53721fe8da18499a58",
         "body_ranges": [
           {
@@ -12833,7 +12833,7 @@
     },
     "function_count": 43,
     "source_instruction_records": 2123,
-    "verifier_sha256": "817536e3daa885e019ab6b30c7bc42e23870dd3c0f7f9cc746dc56523bb8eb74",
+    "verifier_sha256": "9805b4754e7fafceed0c0e44559877c6aef10049e404f7b99f899f33e7bd9332",
     "metadata_producer_records": [
       {
         "carrier_va": "0x10059d80",
@@ -13604,51 +13604,51 @@
     },
     "evidence_sources": [
       {
-        "path": "Source/PS3/REA/TMP/028_spu_queue_protocol_verified.json",
-        "sha256": "e6e5670a72728db3ef4b046c059a6c6f80adfe5f1d80f4776cfd4c7783639364"
+        "path": "reversing/REA/research/notes/020-029/028_spu_queue_protocol_verified.json",
+        "sha256": "aa36fcffcfedbfce3c289d0c344cc1de0482f2ca26ad4365df59852fff659060"
       },
       {
-        "path": "Source/PS3/REA/TMP/spu_image2_protocol_028/image2_protocol_evidence.json",
+        "path": "reversing/REA/evidence/studies/spu_image2_protocol_028/image2_protocol_evidence.json",
         "sha256": "9bf931e4927c5700e9f8835c63c95cea988e9b0cd239f60cd0f9409c77a2f66e"
       },
       {
-        "path": "Source/PS3/REA/TMP/spu_queue_sync_028/queue_sync_evidence.json",
+        "path": "reversing/REA/evidence/studies/spu_queue_sync_028/queue_sync_evidence.json",
         "sha256": "e3fb6dd56633b86e1db8c2753c7265c79a6677fb86da0605944e514218f9fbdc"
       }
     ]
   },
   "verification_sources": [
     {
-      "path": "Source/PS3/REA/TMP/audit_eboot_reference.py",
-      "sha256": "da09646e624bd47fa073b2acdca42df2f5f792e2f77dbac9aa3820cf952fd097"
+      "path": "reversing/REA/tools/python/audit_eboot_reference.py",
+      "sha256": "e09e6705b5865271e4853ecde656e779d1f7b5a79ecb8821eacc1ea52db8ac07"
     },
     {
-      "path": "Source/PS3/REA/TMP/inventory_elf.py",
-      "sha256": "d799a40fd8884a524413be252e12377216878eac3eb37891c2dbdfe36a03fd00"
+      "path": "reversing/REA/tools/python/inventory_elf.py",
+      "sha256": "0e38b8f556d62dafa1cc58d4f8dc2b6e1d2cf66d696595941240c993bbc42f9c"
     },
     {
-      "path": "Source/PS3/REA/TMP/inventory_embedded_spu.py",
-      "sha256": "cbbf41dc58259e0d51c49028817b66bd12edbe5a004ea89ea2c4b213fe8934f6"
+      "path": "reversing/REA/tools/python/inventory_embedded_spu.py",
+      "sha256": "1bdc9268fd9db86aaf9fb4ab8c7ecef0b38864c7ee17cf492ee0782ea82544d3"
     },
     {
-      "path": "Source/PS3/REA/TMP/three_ps3_baseline_026/verify_three_ps3.py",
-      "sha256": "7ae1b9274faf8579d9b30facb5200da6ec79478643f58ccea7aa3fee28cbea90"
+      "path": "reversing/REA/evidence/studies/three_ps3_baseline_026/verify_three_ps3.py",
+      "sha256": "c12773eb9b7a81edf53c0f8ea8054cd95bfb33b04024d457b90516379c11c765"
     },
     {
-      "path": "Source/PS3/REA/TMP/spu_carrier_references_027/trace_spu_carriers.py",
-      "sha256": "6407237e3a545a1f21012b3c6dc7ed4075117e9135310d397074cd62c715e33c"
+      "path": "reversing/REA/evidence/studies/spu_carrier_references_027/trace_spu_carriers.py",
+      "sha256": "03866c65972d5c537f760d43326f24567d38c200382e7d6d3165159b6a617a50"
     },
     {
-      "path": "Source/PS3/REA/TMP/verify_spu_queue_protocol.py",
-      "sha256": "817536e3daa885e019ab6b30c7bc42e23870dd3c0f7f9cc746dc56523bb8eb74"
+      "path": "reversing/REA/tools/python/verify_spu_queue_protocol.py",
+      "sha256": "9805b4754e7fafceed0c0e44559877c6aef10049e404f7b99f899f33e7bd9332"
     },
     {
-      "path": "Source/PS3/REA/TMP/spu_image2_protocol_028/verify_image2_protocol.py",
-      "sha256": "73984254d2d2f0a11eee6b8611a65868682f7a9402e8b9764c4f617f2a24efa2"
+      "path": "reversing/REA/evidence/studies/spu_image2_protocol_028/verify_image2_protocol.py",
+      "sha256": "b5b40c1d183a2c850cbd496e0a80ed151fb5189e15b7ccaec4e5ebbdea0fb6fa"
     },
     {
-      "path": "Source/PS3/REA/TMP/spu_queue_sync_028/verify_queue_sync.py",
-      "sha256": "faec4201d587790ab999bfd219d14db4ab6a2173f5daade129a989c7d007fe3b"
+      "path": "reversing/REA/evidence/studies/spu_queue_sync_028/verify_queue_sync.py",
+      "sha256": "94b38d990fc060e2ef8ff442406742c9a92d2e032aad172f99c5c7a3eca05ee4"
     }
   ],
   "limits": [

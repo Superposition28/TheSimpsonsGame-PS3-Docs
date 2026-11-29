@@ -46,6 +46,8 @@ This is a separate Git repository. Check its working tree before editing and pre
 
 ## Validation and maintenance
 
+When modifying a C# codebase in the Remake Engine checkout, run `dotnet run --project CodebaseAnalyzer -- "<source-directory>" --summary` from the Remake Engine root before and after editing each affected codebase. Compare the same target and fix avoidable new or worsened findings. Report misleading findings and explain any complexity or other trade-off required for correct behavior. Follow the parent [C# quality checks](../../../../../AGENTS.md#required-c-quality-checks).
+
 Keep committed static HTML and shared CSS usable without a site build or third-party packages. Run relevant checks from this repository root with Python 3.11+:
 
 ```text
